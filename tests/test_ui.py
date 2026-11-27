@@ -42,8 +42,12 @@ def test_login_analysis_save_reuse_and_logout(tmp_path, monkeypatch, evidence_pa
     widget(app.button, "保存本次分析").click().run()
     assert not app.exception
     assert app.session_state["saved_id"] == 1
+    profile = app.session_state["analysis_result"].patient
+    assert profile.age is None and profile.constitution == "未评估"
+    from dmease.exports import report_html
+    assert "年龄：未填写" in report_html(app.session_state["analysis_result"].to_dict())
     assert widget(app.button, "保存本次分析").disabled
-    widget(app.button, "前往患者记录").click().run()
+    widget(app.button, "查看本次记录").click().run()
     widget(app.button, "复用资料并重新分析").click().run()
     assert not app.exception
     assert widget(app.text_input, "患者标识 *").value == "P001"

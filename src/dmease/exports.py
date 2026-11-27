@@ -40,7 +40,7 @@ def report_html(payload: dict) -> str:
             "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows) + "</tbody></table>"
     sections = [f"<h1>{SOFTWARE_NAME}</h1><p>{VERSION} 辅助分析报告</p>",
                 f"<p>患者标识：{esc(patient['name'])}　生成时间：{esc(payload['created_at'])}</p>",
-                f"<p>年龄：{esc(patient['age'])}　性别：{esc(patient['sex'])}　体质：{esc(patient['constitution'])}</p>",
+                f"<p>年龄：{esc(patient.get('age') if patient.get('age') is not None else '未填写')}　性别：{esc(patient['sex'])}　体质：{esc(patient.get('constitution') or '未评估')}</p>",
                 f"<h2>主诉与输入</h2><p>{esc(patient['complaint'])}</p>",
                 f"<p>过敏：{esc('、'.join(patient['allergies']) or '未填写')}；当前用药：{esc('、'.join(patient['medications']) or '未填写')}</p>",
                 "<h2>症状解析</h2>", table(["标准症状", "状态", "原文证据"],

@@ -23,7 +23,12 @@ DEFAULT_BUNDLE = ROOT / "data/processed/evidence_bundle.json"
 BUNDLE = Path(os.environ.get("DMEASE_EVIDENCE_BUNDLE", str(DEFAULT_BUNDLE if DEFAULT_BUNDLE.exists() else PUBLISHED_BUNDLE)))
 PAGES = ["首页", "辅助分析", "患者记录", "知识图谱", "研究复现", "系统与账号"]
 STEPS = ["1 资料录入", "2 症状与证候", "3 候选与解释", "4 约束与保存"]
-CONSTITUTIONS = ["平和质", "气虚质", "阴虚质", "阳虚质", "痰湿质", "湿热质", "血瘀质", "气郁质", "特禀质"]
+ANALYSIS_STRATEGIES = {
+    "默认（公开证据增益）": None, "公开证据增益": "greedy", "KAN/PPO对照": "kan",
+    "分子证据增益": "molecular_greedy", "分子KAN/PPO": "molecular_kan",
+    "分子KAN/PPO＋贪心核对": "molecular_guarded", "分子紧凑型KAN/PPO": "molecular_compact",
+}
+CONSTITUTIONS = ["未评估", "平和质", "气虚质", "阴虚质", "阳虚质", "痰湿质", "湿热质", "血瘀质", "气郁质", "特禀质"]
 
 st.set_page_config(page_title=SOFTWARE_NAME, page_icon="🌿", layout="wide", initial_sidebar_state="expanded")
 st.markdown("""<style>
@@ -128,6 +133,7 @@ def exports(payload, prefix="current"):
 def start_new():
     st.session_state["draft"] = {}
     st.session_state["draft_symptoms"] = []
+    st.session_state["draft_strategy"] = None
     st.session_state["draft_top_k"] = 8
     for key in ["analysis_result", "saved_id", "parent_record_id"]:
         st.session_state.pop(key, None)
@@ -167,10 +173,12 @@ def input_form(service):
         left, right = st.columns(2)
         with left:
             name = st.text_input("患者标识 *", draft.get("name", ""), max_chars=80, placeholder="例如：样例患者001")
-            age = st.number_input("年龄", 1, 120, int(draft.get("age", 50)))
+            age = st.number_input("年龄", 1, 120, draft.get("age"), placeholder="未填写")
             sexes = ["未说明", "男", "女"]
             sex = st.selectbox("性别", sexes, index=sexes.index(draft.get("sex", "未说明")))
-            constitution = st.selectbox("体质", CONSTITUTIONS, index=CONSTITUTIONS.index(draft.get("constitution", "平和质")))
+            recorded = draft.get("constitution") or "未评估"
+            constitutions = CONSTITUTIONS if recorded in CONSTITUTIONS else [*CONSTITUTIONS, recorded]
+            constitution = st.selectbox("体质", constitutions, index=constitutions.index(recorded))
             pregnant = st.checkbox("妊娠期", draft.get("pregnant", False))
         with right:
             allergies = st.text_input("已知过敏", "、".join(draft.get("allergies", [])), max_chars=300, placeholder="中药名称，用逗号或顿号分隔")
@@ -182,11 +190,15 @@ def input_form(service):
         forbidden = st.multiselect("本次明确禁用中药", service.graph.herb_names, default=[x for x in draft.get("forbidden_herbs", []) if x in service.graph.herb_names])
         pair_text = st.text_area("本次配伍排除", "\n".join("、".join(x) for x in draft.get("forbidden_pairs", [])),
                                 placeholder="每行填写两味当前范围内的中药，用顿号或逗号分隔；填写后不会同时入选。", height=80)
-        strategy = st.selectbox("选择策略", ["默认（依据验证集表现）", "公开证据增益", "KAN/PPO对照",
-            "分子证据增益", "分子KAN/PPO", "分子KAN/PPO＋贪心核对", "分子紧凑型KAN/PPO"])
-        if strategy.startswith("分子"):
-            st.caption("连接药材、成分、分子结构和Ki/Kd证据。分子KAN/PPO使用完成训练的模型；贪心核对会另算候选集后按同一目标择优，结果中注明实际采用者。")
-        top_k = st.slider("候选中药数量上限", 1, 12, int(st.session_state.get("draft_top_k", 8)))
+        st.caption("默认按公开证据增益筛选候选。可直接开始分析，也可展开高级设置调整策略。")
+        with st.expander("高级设置"):
+            strategy_ids = list(ANALYSIS_STRATEGIES.values())
+            prior = st.session_state.get("draft_strategy")
+            strategy = st.selectbox("选择策略", list(ANALYSIS_STRATEGIES),
+                                    index=strategy_ids.index(prior) if prior in strategy_ids else 0)
+            if strategy.startswith("分子"):
+                st.caption("连接药材、成分、分子结构和Ki/Kd证据。分子KAN/PPO使用完成训练的模型；贪心核对会另算候选集后按同一目标择优，结果中注明实际采用者。")
+            top_k = st.slider("候选中药数量上限", 1, 12, int(st.session_state.get("draft_top_k", 8)))
         submitted = st.form_submit_button("开始辅助分析", type="primary", width="stretch")
         saved_draft = st.form_submit_button("保存输入草稿")
     st.caption("切换页面前可保存输入草稿；草稿保留在当前会话，刷新或退出后清除。修改后须重新分析，历史记录复用后保存为新记录。")
@@ -197,7 +209,7 @@ def input_form(service):
                      medications=split(medications), forbidden_herbs=forbidden,
                      forbidden_pairs=[split(line) for line in pair_text.splitlines() if line.strip()],
                      notes=notes.strip(), complaint=complaint.strip())
-        st.session_state.update(draft=draft, draft_symptoms=selected, draft_top_k=top_k)
+        st.session_state.update(draft=draft, draft_symptoms=selected, draft_top_k=top_k, draft_strategy=ANALYSIS_STRATEGIES[strategy])
         # A submitted edit invalidates every previous result, including when validation fails.
         st.session_state.pop("analysis_result", None)
         st.session_state.pop("saved_id", None)
@@ -215,17 +227,17 @@ def input_form(service):
                 if strategy.startswith("分子"):
                     from dmease.molecular_runtime import analyze as molecular_analyze
                     result = molecular_analyze(service, PatientProfile(**draft), selected, top_k, ROOT,
-                        {"分子证据增益": "molecular_greedy", "分子KAN/PPO": "molecular_kan", "分子KAN/PPO＋贪心核对": "molecular_guarded",
-                         "分子紧凑型KAN/PPO": "molecular_compact"}[strategy])
+                        ANALYSIS_STRATEGIES[strategy])
                 else:
                     result = service.analyze(PatientProfile(**draft), selected, top_k,
-                                             strategy={"默认（依据验证集表现）": None, "公开证据增益": "greedy", "KAN/PPO对照": "kan"}[strategy])
+                                             strategy=ANALYSIS_STRATEGIES[strategy])
             except (ValueError, OSError) as error:
                 st.error(str(error))
                 return
             if not any(x.present for x in result.parsed_symptoms):
                 st.warning("未识别到阳性症状。请补充主诉或勾选标准症状后重新分析。")
             else:
+                result.metadata["input_strategy"] = ANALYSIS_STRATEGIES[strategy]
                 st.session_state["analysis_result"] = result
                 st.session_state["pending_step"] = STEPS[1]
                 st.rerun()
@@ -246,8 +258,16 @@ def analysis(service, owner):
         st.info("请先在“资料录入”中完成一次有效分析。")
         st.button("返回资料录入", on_click=go, args=("辅助分析", STEPS[0]))
         return
-    st.caption(f"患者：{result.patient.name} · 分析时间：{result.created_at} · {result.metadata['ranking_mode']}")
+    st.caption(f"患者：{result.patient.name} · 分析时间：{result.created_at}")
     if step == STEPS[1]:
+        positive = [x.canonical for x in result.parsed_symptoms if x.present]
+        negative = [x.canonical for x in result.parsed_symptoms if not x.present]
+        st.write("已识别症状：" + ("、".join(positive) or "无"))
+        if negative:
+            st.write("否定症状：" + "、".join(negative))
+        st.write("有证据支持的候选：" + ("、".join(x.name for x in result.recommendations) or "无"))
+        if result.excluded_herbs:
+            st.write("已排除：" + "；".join(f"{name}（{'、'.join(reasons)}）" for name, reasons in result.excluded_herbs.items()))
         columns = st.columns(max(1, len(result.syndromes)))
         for col, syndrome in zip(columns, result.syndromes):
             col.metric(syndrome.name, f"{syndrome.confidence:.1%}")
@@ -288,15 +308,17 @@ def analysis(service, owner):
         trace = result.metadata.get("trace", {})
         if result.metadata.get("molecular_evidence"):
             from dmease.research_v5_ui import display_result as display_molecular_result
-            with st.expander("分子链路、模型与数据缺口", expanded=True):
+            with st.expander("分子证据与模型详情"):
                 display_molecular_result(result.metadata["molecular_evidence"], key="patient_molecular")
-        st.write("逐步选择过程")
-        st.dataframe([{"步骤": x["step"], "中药": x["herb"], "新增证据增益": x["marginal_evidence_gain"],
-                       "策略概率": x.get("policy_probability"), "未覆盖证据量": sum(x["residual_evidence"].values())}
-                      for x in trace.get("steps", [])], hide_index=True, width="stretch")
-        st.caption("停止原因：" + trace.get("stop_reason", "未记录"))
-        if trace.get("strategy_notice"):
-            st.warning(trace["strategy_notice"])
+        with st.expander("查看模型与逐步评分"):
+            st.write("运行策略：" + result.metadata["ranking_mode"])
+            st.write("逐步选择过程")
+            st.dataframe([{"步骤": x["step"], "中药": x["herb"], "新增证据增益": x["marginal_evidence_gain"],
+                           "策略概率": x.get("policy_probability"), "未覆盖证据量": sum(x["residual_evidence"].values())}
+                          for x in trace.get("steps", [])], hide_index=True, width="stretch")
+            st.caption("停止原因：" + trace.get("stop_reason", "未记录"))
+            if trace.get("strategy_notice"):
+                st.warning(trace["strategy_notice"])
         if result.metadata.get("evidence_gaps"):
             st.warning("缺少可用药材或靶点关系的症状：" + "、".join(result.metadata["evidence_gaps"]))
         with st.expander("查看策略梯度与完整轨迹"):
@@ -319,8 +341,49 @@ def analysis(service, owner):
             st.rerun()
         if st.session_state.get("saved_id"):
             st.success(f"已保存为记录 #{st.session_state['saved_id']}；重复点击不会生成重复记录。")
+            record_id = st.session_state["saved_id"]
+            st.button("查看本次记录", on_click=open_record, args=(record_id,))
+            parent_id = st.session_state.get("parent_record_id")
+            if parent_id and st.button("与上次比较"):
+                compare_records(service.database.get(parent_id, owner=owner), result.to_dict())
         exports(result.to_dict())
-        st.button("前往患者记录", on_click=go, args=("患者记录",))
+
+
+def open_record(record_id):
+    st.session_state["open_record_id"] = record_id
+    go("患者记录")
+
+
+def compare_records(previous, current):
+    if previous is None:
+        st.info("来源记录已删除，当前记录仍可查阅。")
+        return
+    def display(value):
+        return ("、".join(value) if isinstance(value, list) else value) or "未填写"
+
+    rows = []
+    for key, label in (("complaint", "主诉"), ("allergies", "过敏项"), ("medications", "当前用药"), ("notes", "补充说明")):
+        before, after = previous["patient"].get(key), current["patient"].get(key)
+        if before != after or key == "complaint":
+            rows.append({"项目": label, "来源记录": display(before), "本次记录": display(after)})
+    old = [x["name"] for x in previous.get("recommendations", [])]
+    new = [x["name"] for x in current.get("recommendations", [])]
+    rows.append({"项目": "候选顺序", "来源记录": "、".join(old) or "无", "本次记录": "、".join(new) or "无"})
+    for name in sorted(previous.get("excluded_herbs", {}).keys() | current.get("excluded_herbs", {}).keys()):
+        rows.append({"项目": name + "排除原因",
+                     "来源记录": "；".join(previous.get("excluded_herbs", {}).get(name, [])) or "未列为排除项",
+                     "本次记录": "；".join(current.get("excluded_herbs", {}).get(name, [])) or "未列为排除项"})
+    rows.append({"项目": "首选证候",
+                 "来源记录": next((s["name"] for s in previous.get("syndromes", [])), "无"),
+                 "本次记录": next((s["name"] for s in current.get("syndromes", [])), "无")})
+    st.dataframe(rows, hide_index=True, width="stretch")
+    if old == new:
+        st.write("候选列表相同。")
+    elif set(old) == set(new):
+        st.write("候选组成相同，排序已变化。")
+    else:
+        st.write("新增候选：" + ("、".join(n for n in new if n not in old) or "无"))
+        st.write("移出候选：" + ("、".join(n for n in old if n not in new) or "无"))
 
 
 def record_frame(rows):
@@ -331,7 +394,8 @@ def record_frame(rows):
 def reuse_record(payload, chosen):
     st.session_state.update(draft=payload["patient"], parent_record_id=chosen,
                             draft_symptoms=payload.get("metadata", {}).get("selected_symptoms", []),
-                            draft_top_k=payload.get("metadata", {}).get("top_herbs", 8))
+                            draft_top_k=payload.get("metadata", {}).get("top_herbs", 8),
+                            draft_strategy=payload.get("metadata", {}).get("input_strategy", payload.get("metadata", {}).get("requested_strategy")))
     st.session_state.pop("analysis_result", None)
     st.session_state.pop("saved_id", None)
     st.session_state["form_revision"] = st.session_state.get("form_revision", 0) + 1
@@ -340,10 +404,18 @@ def reuse_record(payload, chosen):
 
 def records(service, owner):
     st.subheader("患者记录")
+    target = st.session_state.pop("open_record_id", None)
+    if target is not None:
+        st.session_state.update(record_query="", record_syndrome="全部", selected_record=target)
     a,b = st.columns([2,1])
-    query = a.text_input("搜索患者标识或主诉", max_chars=100)
-    syndrome = b.selectbox("筛选首选证候", ["全部"] + service.graph.syndrome_names)
+    query = a.text_input("搜索患者标识或主诉", max_chars=100, key="record_query")
+    syndrome = b.selectbox("筛选首选证候", ["全部"] + service.graph.syndrome_names, key="record_syndrome")
     rows = service.database.list(500, owner=owner, query=query, syndrome="" if syndrome == "全部" else syndrome)
+    if target is not None and all(r["id"] != target for r in rows):
+        item = service.database.list(1, owner=owner, record_id=target)
+        rows = item + rows[:499]
+        if not item:
+            st.warning("该记录已删除或无法访问。")
     st.caption(f"当前账号共 {service.database.count(owner)} 条记录；本次显示 {len(rows)} 条，最多显示最近500条。")
     if not rows:
         st.info("没有匹配记录。可调整筛选条件，或前往辅助分析创建记录。")
@@ -351,32 +423,22 @@ def records(service, owner):
     st.dataframe(record_frame(rows), hide_index=True, width="stretch")
     st.download_button("导出当前列表 CSV", csv_export(record_frame(rows).to_dict("records")), "dmease_records.csv", "text/csv")
     labels = {r["id"]: f"记录 #{r['id']} · {r['patient_name']} · {r['created_at']}" for r in rows}
-    chosen = st.selectbox("选择记录", list(labels), format_func=labels.get)
+    if st.session_state.get("selected_record") not in labels:
+        st.session_state["selected_record"] = next(iter(labels))
+    chosen = st.selectbox("选择记录", list(labels), format_func=labels.get, key="selected_record")
     payload = service.database.get(chosen, owner=owner)
     if not payload:
         st.warning("记录已变化，请刷新列表。")
         return
     p = payload["patient"]
-    st.write(f"**患者资料**　{p['name']} / {p['age']}岁 / {p['sex']} / {p['constitution']}")
+    age_label = f"{p['age']}岁" if p.get("age") is not None else "年龄未填写"
+    st.write(f"**患者资料**　{p['name']} / {age_label} / {p['sex']} / {p.get('constitution') or '未评估'}")
     st.write("主诉：" + p["complaint"])
     st.write("首选证候：" + (payload["syndromes"][0]["name"] if payload["syndromes"] else "无"))
     parent_id = next(r["parent_record_id"] for r in rows if r["id"] == chosen)
     if parent_id:
-        original = service.database.get(parent_id, owner=owner)
         with st.expander(f"与来源记录 #{parent_id} 比较", expanded=True):
-            if original:
-                comparison = []
-                for key, label in (("complaint", "主诉"), ("allergies", "过敏项"), ("medications", "当前用药"), ("notes", "补充说明")):
-                    before, after = original["patient"][key], p[key]
-                    if before != after:
-                        comparison.append({"字段": label, "来源记录": str(before), "当前记录": str(after)})
-                if comparison:
-                    st.dataframe(comparison, hide_index=True, width="stretch")
-                else:
-                    st.caption("主诉、过敏项、当前用药和补充说明未改变。")
-                st.write("原首选证候：" + original["syndromes"][0]["name"] + "；本次首选证候：" + payload["syndromes"][0]["name"])
-            else:
-                st.caption("来源记录已删除；当前记录保留完整分析快照。")
+            compare_records(service.database.get(parent_id, owner=owner), payload)
     with st.expander("查看完整结果与证据"):
         st.json(payload)
     exports(payload, "record")

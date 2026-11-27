@@ -35,7 +35,7 @@ class LegacyDMeaseService:
     ) -> AnalysisResult:
         if not patient.name.strip():
             raise ValueError("患者标识不能为空。")
-        if not 1 <= patient.age <= 120:
+        if (patient.age is not None and not 1 <= patient.age <= 120):
             raise ValueError("年龄须在1—120之间。")
         if not 1 <= top_herbs <= 20:
             raise ValueError("候选数量须在1—20之间。")

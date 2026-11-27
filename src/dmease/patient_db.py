@@ -97,10 +97,12 @@ class PatientDatabase:
             return int(row[0])
 
     def list(self, limit: int = 100, *, owner: str | None = None, query: str = "",
-             syndrome: str = "") -> list[dict[str, Any]]:
+             syndrome: str = "", record_id: int | None = None) -> list[dict[str, Any]]:
         clauses, args = [], []
         if owner is not None:
             clauses.append("owner=?"); args.append(owner)
+        if record_id is not None:
+            clauses.append("id=?"); args.append(record_id)
         if query.strip():
             clauses.append("(instr(patient_name,?)>0 OR instr(complaint,?)>0)")
             args.extend([query.strip(), query.strip()])

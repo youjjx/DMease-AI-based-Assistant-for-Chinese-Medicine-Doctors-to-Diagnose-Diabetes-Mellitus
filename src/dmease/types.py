@@ -17,9 +17,9 @@ class ParsedSymptom:
 @dataclass(slots=True)
 class PatientProfile:
     name: str = "匿名患者"
-    age: int = 50
+    age: int | None = None
     sex: str = "未说明"
-    constitution: str = "平和质"
+    constitution: str = "未评估"
     complaint: str = ""
     allergies: list[str] = field(default_factory=list)
     conditions: list[str] = field(default_factory=list)

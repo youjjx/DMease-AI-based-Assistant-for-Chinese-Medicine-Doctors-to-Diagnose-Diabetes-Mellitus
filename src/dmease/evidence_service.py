@@ -84,7 +84,7 @@ class PublicEvidenceService:
                 for x, score, matched in scores[:3]]
 
     def analyze(self, patient: PatientProfile, selected_symptoms=None, top_herbs=8, strategy=None):
-        if not patient.name.strip() or not 1 <= patient.age <= 120 or not 1 <= top_herbs <= 20:
+        if not patient.name.strip() or (patient.age is not None and not 1 <= patient.age <= 120) or not 1 <= top_herbs <= 20:
             raise ValueError("请核对患者标识、年龄和候选数量。")
         allowed_selections = set(self.graph.symptom_names)
         if set(selected_symptoms or []) - allowed_selections:
