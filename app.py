@@ -183,7 +183,7 @@ def input_form(service):
         pair_text = st.text_area("本次配伍排除", "\n".join("、".join(x) for x in draft.get("forbidden_pairs", [])),
                                 placeholder="每行填写两味当前范围内的中药，用顿号或逗号分隔；填写后不会同时入选。", height=80)
         strategy = st.selectbox("选择策略", ["默认（依据验证集表现）", "公开证据增益", "KAN/PPO对照",
-            "分子证据增益", "分子KAN/PPO", "分子KAN/PPO＋贪心核对"])
+            "分子证据增益", "分子KAN/PPO", "分子KAN/PPO＋贪心核对", "分子紧凑型KAN/PPO"])
         if strategy.startswith("分子"):
             st.caption("连接药材、成分、分子结构和Ki/Kd证据。分子KAN/PPO使用完成训练的模型；贪心核对会另算候选集后按同一目标择优，结果中注明实际采用者。")
         top_k = st.slider("候选中药数量上限", 1, 12, int(st.session_state.get("draft_top_k", 8)))
@@ -215,7 +215,8 @@ def input_form(service):
                 if strategy.startswith("分子"):
                     from dmease.molecular_runtime import analyze as molecular_analyze
                     result = molecular_analyze(service, PatientProfile(**draft), selected, top_k, ROOT,
-                        {"分子证据增益": "molecular_greedy", "分子KAN/PPO": "molecular_kan", "分子KAN/PPO＋贪心核对": "molecular_guarded"}[strategy])
+                        {"分子证据增益": "molecular_greedy", "分子KAN/PPO": "molecular_kan", "分子KAN/PPO＋贪心核对": "molecular_guarded",
+                         "分子紧凑型KAN/PPO": "molecular_compact"}[strategy])
                 else:
                     result = service.analyze(PatientProfile(**draft), selected, top_k,
                                              strategy={"默认（依据验证集表现）": None, "公开证据增益": "greedy", "KAN/PPO对照": "kan"}[strategy])

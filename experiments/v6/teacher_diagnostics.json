@@ -1,0 +1,23 @@
+{
+  "scope": "Post-hoc training and validation diagnostics only; no changes to the frozen holdout models.",
+  "training_states": 2641,
+  "multiple_optimal_next_actions": 1725,
+  "greedy_action_allows_optimal_completion": 2576,
+  "validation_means_by_seed": {
+    "immediate": {
+      "42": 0.5102901184713468,
+      "43": 0.510430235940218,
+      "44": 0.5101526300251484
+    },
+    "continuation": {
+      "42": 0.5088289854574949,
+      "43": 0.5096414071965963,
+      "44": 0.507721669088304
+    },
+    "combined": {
+      "42": 0.5100847313251347,
+      "43": 0.5103350232124328,
+      "44": 0.5099758318943903
+    }
+  }
+}

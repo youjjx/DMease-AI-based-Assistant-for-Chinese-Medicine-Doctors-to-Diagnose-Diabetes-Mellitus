@@ -35,7 +35,7 @@ def display_result(result,key='molecular'):
             'pK':r['pK'],'排序使用pK':r['ranking_pK'],'索引':r['index'],
             '结构最近相似度':r.get('nearest_tanimoto'),'文献':', '.join(r.get('document_ids',[]))} for r in result['traces']],hide_index=True,width='stretch')
     with st.expander('查看每一步的局部敏感度及来源'):
-        st.caption('症状梯度是固定派生动作特征时，模型对输入状态的偏导数，不是医学因果解释。')
+        st.caption('紧凑型策略展示所选动作的证据增量敏感度；其他网络展示固定动作特征时的症状状态偏导。')
         st.json(result)
     st.download_button('导出分子推荐完整链路',json.dumps(result,ensure_ascii=False,indent=2),'dmease_molecular_trace.json','application/json',key=key+'_download')
 
@@ -76,8 +76,8 @@ def show(service,root):
         forbidden=st.multiselect('排除药材',service.graph.herb_names)
         pair_text=st.text_area('配对排除（每行两味药材，用顿号分隔）')
         budget=st.slider('本次候选上限',1,12,8)
-        strategy=st.selectbox('分子策略',['molecular_kan','molecular_greedy','molecular_guarded','molecular_selected'],
-            format_func=lambda x:{'molecular_kan':'KAN/PPO完整训练模型','molecular_greedy':'同目标贪心','molecular_guarded':'KAN/PPO＋独立贪心核对','molecular_selected':'验证集选中的检查点'}[x])
+        strategy=st.selectbox('分子策略',['molecular_kan','molecular_greedy','molecular_guarded','molecular_selected','molecular_compact'],
+            format_func=lambda x:{'molecular_kan':'KAN/PPO完整训练模型','molecular_greedy':'同目标贪心','molecular_guarded':'KAN/PPO＋独立贪心核对','molecular_selected':'验证集选中的检查点','molecular_compact':'紧凑型KAN/PPO（独立选取）'}[x])
         mode=st.selectbox('亲和度依据',['combined','measured_only'],format_func=lambda x:'实测＋域内预测' if x=='combined' else '仅实测')
         weight=st.slider('分子证据权重',0.,1.,.35,.05)
         pairs=[[v.strip() for v in line.replace('，','、').replace(',','、').split('、')] for line in pair_text.splitlines() if line.strip()]
@@ -104,3 +104,15 @@ def show(service,root):
             st.dataframe([{'方法':name,**row['all']} for name,row in planning['summary'].items()],hide_index=True,width='stretch')
             st.caption('160条测试检索请求，来自80组症状；工程约束不代表临床禁忌。消融候选统一按完整目标重算。')
         if (folder/'report.html').exists():st.download_button('下载第五轮研究报告',(folder/'report.html').read_bytes(),'DMease_分子链路研究报告.html','text/html')
+        v6 = root/'experiments/v6'
+        if (v6/'planning_summary.json').exists():
+            comparison = json.loads((v6/'planning_summary.json').read_text(encoding='utf8'))
+            labels = {'greedy':'贪心', 'v5_final':'第五轮无先验网络（PPO后）', 'v5_teacher':'第五轮无先验网络（监督后）',
+                      'compact_teacher':'紧凑型（监督后）', 'compact_teacher_ppo':'紧凑型（监督＋PPO）', 'compact_ppo_only':'紧凑型（仅PPO）',
+                      'v5_deployed':'第五轮界面模型', 'compact_deployed':'第六轮界面模型'}
+            st.write('新留出症状组上的决策损失')
+            st.dataframe([{'策略':labels[k], '检索得分':s['objective'], '达到精确最优的比例':s['exact_rate'],
+                           '选入药材造成的损失':s['selection_regret'], '停止造成的损失':max(0., s['stop_regret'])}
+                          for k, s in comparison['methods'].items()], hide_index=True, width='stretch')
+            st.caption('96组新症状，每组两种约束配置。训练对照取三个种子的平均，界面模型单列。损失为该步使最佳可达终值下降的幅度。')
+            st.download_button('下载逐步决策与对照结果', (v6/'trajectories.json').read_bytes(), 'DMease_决策轨迹.json', 'application/json')

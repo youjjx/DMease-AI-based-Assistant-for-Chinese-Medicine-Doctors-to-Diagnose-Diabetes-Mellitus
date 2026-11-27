@@ -1,0 +1,6069 @@
+{
+  "graph_fingerprint": "f9d7cca2be94fa8a5f52036de8b0ff8fe74031ce0d9b6f0ab469a9372d272af7",
+  "split": {
+    "train": [
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00032"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS00826",
+        "symptom_syndrome",
+        "SMSY00044"
+      ],
+      [
+        "SMTS01354",
+        "symptom_syndrome",
+        "SMSY00191"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00038"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00060"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00080"
+      ],
+      [
+        "SMTS00213",
+        "symptom_syndrome",
+        "SMSY00167"
+      ],
+      [
+        "SMTS01007",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00122"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00202"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00131"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00191"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00128"
+      ],
+      [
+        "SMTS01027",
+        "symptom_syndrome",
+        "SMSY00165"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00069"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00048"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00034"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00217"
+      ],
+      [
+        "SMTS01354",
+        "symptom_syndrome",
+        "SMSY00170"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00191"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00046"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00157"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00159"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00081"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00185"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00115"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00046"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00053"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00057"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00137"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00078"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00204"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00168"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00211"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00069"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00056"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00158"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00047"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00056"
+      ],
+      [
+        "SMTS00213",
+        "symptom_syndrome",
+        "SMSY00168"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00130"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00049"
+      ],
+      [
+        "SMTS01007",
+        "symptom_syndrome",
+        "SMSY00144"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00044"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00163"
+      ],
+      [
+        "SMTS01007",
+        "symptom_syndrome",
+        "SMSY00175"
+      ],
+      [
+        "SMTS01669",
+        "symptom_syndrome",
+        "SMSY00213"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00073"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00052"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00049"
+      ],
+      [
+        "SMTS01354",
+        "symptom_syndrome",
+        "SMSY00195"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00041"
+      ],
+      [
+        "SMTS01354",
+        "symptom_syndrome",
+        "SMSY00190"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00076"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00074"
+      ],
+      [
+        "SMTS01669",
+        "symptom_syndrome",
+        "SMSY00204"
+      ],
+      [
+        "SMTS00826",
+        "symptom_syndrome",
+        "SMSY00147"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00052"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00126"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00053"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00211"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00008"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00040"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00069"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00051"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00034"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00140"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00131"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00162"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00073"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00109"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00222"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00048"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00175"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00084"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00138"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00148"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00156"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00169"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00200"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00036"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00016"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00041"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00087"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00223"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00180"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00188"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00058"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00049"
+      ],
+      [
+        "SMTS01556",
+        "symptom_syndrome",
+        "SMSY00045"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00040"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00190"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00160"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00128"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00170"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00056"
+      ],
+      [
+        "SMTS01354",
+        "symptom_syndrome",
+        "SMSY00004"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00079"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00033"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00163"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00116"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00048"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00164"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00047"
+      ],
+      [
+        "SMTS01542",
+        "symptom_syndrome",
+        "SMSY00001"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00094"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00098"
+      ],
+      [
+        "SMTS01542",
+        "symptom_syndrome",
+        "SMSY00033"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00212"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00046"
+      ],
+      [
+        "SMTS01027",
+        "symptom_syndrome",
+        "SMSY00164"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00019"
+      ],
+      [
+        "SMTS01027",
+        "symptom_syndrome",
+        "SMSY00163"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00036"
+      ],
+      [
+        "SMTS00826",
+        "symptom_syndrome",
+        "SMSY00134"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00220"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00047"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00061"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00130"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00033"
+      ],
+      [
+        "SMTS01007",
+        "symptom_syndrome",
+        "SMSY00137"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00038"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00135"
+      ],
+      [
+        "SMTS00240",
+        "symptom_syndrome",
+        "SMSY00170"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00203"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00047"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00125"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00045"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00052"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00120"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00212"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00078"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00009"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00199"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00049"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00201"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00137"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00078"
+      ],
+      [
+        "SMTS01027",
+        "symptom_herb",
+        "SMHB00129"
+      ],
+      [
+        "SMTS00240",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS01333",
+        "symptom_herb",
+        "SMHB00093"
+      ],
+      [
+        "SMTS01333",
+        "symptom_herb",
+        "SMHB00377"
+      ],
+      [
+        "SMTS00808",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00183",
+        "symptom_herb",
+        "SMHB00021"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00093"
+      ],
+      [
+        "SMTS00808",
+        "symptom_herb",
+        "SMHB00093"
+      ],
+      [
+        "SMTS00577",
+        "symptom_herb",
+        "SMHB00499"
+      ],
+      [
+        "SMTS00970",
+        "symptom_herb",
+        "SMHB00129"
+      ],
+      [
+        "SMTS00139",
+        "symptom_herb",
+        "SMHB00093"
+      ],
+      [
+        "SMTS00573",
+        "symptom_herb",
+        "SMHB00058"
+      ],
+      [
+        "SMTS00808",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00970",
+        "symptom_herb",
+        "SMHB00580"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00499"
+      ],
+      [
+        "SMTS01027",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00577",
+        "symptom_herb",
+        "SMHB00388"
+      ],
+      [
+        "SMTS00046",
+        "symptom_herb",
+        "SMHB00129"
+      ],
+      [
+        "SMTS00046",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00183",
+        "symptom_herb",
+        "SMHB00377"
+      ],
+      [
+        "SMTS01707",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00482"
+      ],
+      [
+        "SMTS01542",
+        "symptom_herb",
+        "SMHB00377"
+      ],
+      [
+        "SMTS00292",
+        "symptom_herb",
+        "SMHB00432"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00359"
+      ],
+      [
+        "SMTS01707",
+        "symptom_herb",
+        "SMHB00021"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00129"
+      ],
+      [
+        "SMTS01707",
+        "symptom_herb",
+        "SMHB00388"
+      ],
+      [
+        "SMTS00046",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS00292",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS01027",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS00139",
+        "symptom_herb",
+        "SMHB00077"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00392"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT03601"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT03256"
+      ],
+      [
+        "SMTS00732",
+        "symptom_target",
+        "SMTT01579"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT00065"
+      ],
+      [
+        "SMTS00826",
+        "symptom_target",
+        "SMTT03704"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT03284"
+      ],
+      [
+        "SMTS01707",
+        "symptom_target",
+        "SMTT01884"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT02106"
+      ],
+      [
+        "SMTS01007",
+        "symptom_target",
+        "SMTT00011"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT02661"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT02131"
+      ],
+      [
+        "SMTS01707",
+        "symptom_target",
+        "SMTT02871"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT00119"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT02478"
+      ],
+      [
+        "SMTS00826",
+        "symptom_target",
+        "SMTT02511"
+      ],
+      [
+        "SMTS01707",
+        "symptom_target",
+        "SMTT01590"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT01933"
+      ],
+      [
+        "SMTS00183",
+        "symptom_target",
+        "SMTT00361"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT01324"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT01712"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT00828"
+      ],
+      [
+        "SMTS00970",
+        "symptom_target",
+        "SMTT01562"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT01934"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT01978"
+      ],
+      [
+        "SMTS00826",
+        "symptom_target",
+        "SMTT01562"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT01555"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT01792"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT01922"
+      ],
+      [
+        "SMTS00970",
+        "symptom_target",
+        "SMTT01529"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT00250"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT03475"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT02042"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT02131"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT03155"
+      ],
+      [
+        "SMTS01333",
+        "symptom_target",
+        "SMTT01803"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT02431"
+      ],
+      [
+        "SMTS00732",
+        "symptom_target",
+        "SMTT02247"
+      ],
+      [
+        "SMTS01007",
+        "symptom_target",
+        "SMTT02042"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT02402"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT02682"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT03284"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT03155"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT01792"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT03284"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT03155"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01579"
+      ],
+      [
+        "SMHB00022",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00377",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT01803"
+      ],
+      [
+        "SMHB00194",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00194",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT02131"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT01555"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT03256"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT01554"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT00065"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00021",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT02402"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT03704"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT00775"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01529"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT02661"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT00538"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT03256"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT02402"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01554"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT01555"
+      ],
+      [
+        "SMHB00194",
+        "herb_target",
+        "SMTT00230"
+      ],
+      [
+        "SMHB00377",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT03601"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT03704"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT00230"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT01934"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT02511"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00021",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT03256"
+      ],
+      [
+        "SMHB00021",
+        "herb_target",
+        "SMTT02106"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT03475"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT03256"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT03155"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00021",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT03155"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01933"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT03601"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT01934"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT01590"
+      ],
+      [
+        "SMHB00482",
+        "herb_target",
+        "SMTT02682"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT00637"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT02247"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT00230"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT03704"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01555"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT02402"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT03187"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT02871"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT01803"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT01884"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT02005"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT01803"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT01554"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT02682"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT00250"
+      ],
+      [
+        "SMHB00022",
+        "herb_target",
+        "SMTT02131"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01682"
+      ]
+    ],
+    "validation": [
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00140"
+      ],
+      [
+        "SMTS00826",
+        "symptom_syndrome",
+        "SMSY00145"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00145"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00001"
+      ],
+      [
+        "SMTS01667",
+        "symptom_syndrome",
+        "SMSY00218"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00009"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00167"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00176"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00213"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00138"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00033"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00016"
+      ],
+      [
+        "SMTS00213",
+        "symptom_syndrome",
+        "SMSY00169"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00113"
+      ],
+      [
+        "SMTS00292",
+        "symptom_syndrome",
+        "SMSY00143"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00037"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00045"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00118"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00138"
+      ],
+      [
+        "SMTS01542",
+        "symptom_syndrome",
+        "SMSY00204"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00114"
+      ],
+      [
+        "SMTS01027",
+        "symptom_syndrome",
+        "SMSY00161"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00009"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00009"
+      ],
+      [
+        "SMTS01669",
+        "symptom_syndrome",
+        "SMSY00144"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00130"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00145"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00053"
+      ],
+      [
+        "SMTS01333",
+        "symptom_syndrome",
+        "SMSY00213"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00048"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00147"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00361"
+      ],
+      [
+        "SMTS01655",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00077"
+      ],
+      [
+        "SMTS00732",
+        "symptom_herb",
+        "SMHB00359"
+      ],
+      [
+        "SMTS01556",
+        "symptom_herb",
+        "SMHB00359"
+      ],
+      [
+        "SMTS00240",
+        "symptom_herb",
+        "SMHB00022"
+      ],
+      [
+        "SMTS00292",
+        "symptom_herb",
+        "SMHB00129"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT00538"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT01125"
+      ],
+      [
+        "SMTS00970",
+        "symptom_target",
+        "SMTT00775"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT01682"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT03155"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT00637"
+      ],
+      [
+        "SMTS01408",
+        "symptom_target",
+        "SMTT03601"
+      ],
+      [
+        "SMTS01007",
+        "symptom_target",
+        "SMTT00230"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT00119"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01978"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00194",
+        "herb_target",
+        "SMTT02682"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT02431"
+      ],
+      [
+        "SMHB00194",
+        "herb_target",
+        "SMTT01590"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT03256"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00499",
+        "herb_target",
+        "SMTT01922"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT02042"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT02402"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT00828"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT03475"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT02682"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT00011"
+      ],
+      [
+        "SMHB00392",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT03475"
+      ]
+    ],
+    "test": [
+      [
+        "SMTS00826",
+        "symptom_syndrome",
+        "SMSY00051"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00134"
+      ],
+      [
+        "SMTS00732",
+        "symptom_syndrome",
+        "SMSY00165"
+      ],
+      [
+        "SMTS01542",
+        "symptom_syndrome",
+        "SMSY00217"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00197"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00134"
+      ],
+      [
+        "SMTS01027",
+        "symptom_syndrome",
+        "SMSY00219"
+      ],
+      [
+        "SMTS01707",
+        "symptom_syndrome",
+        "SMSY00037"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00140"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00121"
+      ],
+      [
+        "SMTS01408",
+        "symptom_syndrome",
+        "SMSY00136"
+      ],
+      [
+        "SMTS01655",
+        "symptom_syndrome",
+        "SMSY00192"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00191"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00131"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00137"
+      ],
+      [
+        "SMTS01542",
+        "symptom_syndrome",
+        "SMSY00218"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00085"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00128"
+      ],
+      [
+        "SMTS01007",
+        "symptom_syndrome",
+        "SMSY00138"
+      ],
+      [
+        "SMTS00139",
+        "symptom_syndrome",
+        "SMSY00123"
+      ],
+      [
+        "SMTS00183",
+        "symptom_syndrome",
+        "SMSY00191"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00012"
+      ],
+      [
+        "SMTS01669",
+        "symptom_syndrome",
+        "SMSY00036"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00124"
+      ],
+      [
+        "SMTS00046",
+        "symptom_syndrome",
+        "SMSY00165"
+      ],
+      [
+        "SMTS00577",
+        "symptom_syndrome",
+        "SMSY00089"
+      ],
+      [
+        "SMTS00808",
+        "symptom_syndrome",
+        "SMSY00187"
+      ],
+      [
+        "SMTS00970",
+        "symptom_syndrome",
+        "SMSY00056"
+      ],
+      [
+        "SMTS01235",
+        "symptom_syndrome",
+        "SMSY00190"
+      ],
+      [
+        "SMTS00573",
+        "symptom_syndrome",
+        "SMSY00208"
+      ],
+      [
+        "SMTS01333",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS01556",
+        "symptom_herb",
+        "SMHB00361"
+      ],
+      [
+        "SMTS01707",
+        "symptom_herb",
+        "SMHB00187"
+      ],
+      [
+        "SMTS00732",
+        "symptom_herb",
+        "SMHB00361"
+      ],
+      [
+        "SMTS00577",
+        "symptom_herb",
+        "SMHB00580"
+      ],
+      [
+        "SMTS00213",
+        "symptom_herb",
+        "SMHB00580"
+      ],
+      [
+        "SMTS01027",
+        "symptom_herb",
+        "SMHB00458"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT02005"
+      ],
+      [
+        "SMTS00826",
+        "symptom_target",
+        "SMTT00775"
+      ],
+      [
+        "SMTS01235",
+        "symptom_target",
+        "SMTT02205"
+      ],
+      [
+        "SMTS00213",
+        "symptom_target",
+        "SMTT03187"
+      ],
+      [
+        "SMTS01027",
+        "symptom_target",
+        "SMTT02609"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT00065"
+      ],
+      [
+        "SMTS00573",
+        "symptom_target",
+        "SMTT02668"
+      ],
+      [
+        "SMTS00292",
+        "symptom_target",
+        "SMTT02478"
+      ],
+      [
+        "SMTS01007",
+        "symptom_target",
+        "SMTT01554"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT01125"
+      ],
+      [
+        "SMHB00361",
+        "herb_target",
+        "SMTT02205"
+      ],
+      [
+        "SMHB00058",
+        "herb_target",
+        "SMTT02478"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT02609"
+      ],
+      [
+        "SMHB00580",
+        "herb_target",
+        "SMTT03475"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT01562"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01324"
+      ],
+      [
+        "SMHB00187",
+        "herb_target",
+        "SMTT01555"
+      ],
+      [
+        "SMHB00093",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00359",
+        "herb_target",
+        "SMTT03475"
+      ],
+      [
+        "SMHB00129",
+        "herb_target",
+        "SMTT02131"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT00011"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT00361"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT00230"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT01682"
+      ],
+      [
+        "SMHB00432",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00458",
+        "herb_target",
+        "SMTT03155"
+      ],
+      [
+        "SMHB00077",
+        "herb_target",
+        "SMTT02668"
+      ],
+      [
+        "SMHB00462",
+        "herb_target",
+        "SMTT01712"
+      ],
+      [
+        "SMHB00388",
+        "herb_target",
+        "SMTT01712"
+      ]
+    ]
+  },
+  "history": {
+    "42": {
+      "selected_epoch": 30,
+      "validation": [
+        [
+          10,
+          0.11467612625415546
+        ],
+        [
+          20,
+          0.120765444798298
+        ],
+        [
+          30,
+          0.12403673133811735
+        ],
+        [
+          40,
+          0.10836819364708769
+        ],
+        [
+          50,
+          0.09809833092540028
+        ],
+        [
+          60,
+          0.09479174768981201
+        ],
+        [
+          70,
+          0.09388667748361522
+        ],
+        [
+          80,
+          0.09490258426707586
+        ],
+        [
+          90,
+          0.09497060131779665
+        ],
+        [
+          100,
+          0.09483252208339836
+        ]
+      ]
+    },
+    "43": {
+      "selected_epoch": 30,
+      "validation": [
+        [
+          10,
+          0.14153208371838727
+        ],
+        [
+          20,
+          0.1457908432222498
+        ],
+        [
+          30,
+          0.16417176567550837
+        ],
+        [
+          40,
+          0.14203829494042772
+        ],
+        [
+          50,
+          0.150920873702102
+        ],
+        [
+          60,
+          0.1344021021879599
+        ],
+        [
+          70,
+          0.13203585987146804
+        ],
+        [
+          80,
+          0.12706274777811638
+        ],
+        [
+          90,
+          0.1270478736462334
+        ],
+        [
+          100,
+          0.1271761712387338
+        ]
+      ]
+    },
+    "44": {
+      "selected_epoch": 20,
+      "validation": [
+        [
+          10,
+          0.1052853046622848
+        ],
+        [
+          20,
+          0.1359468947214256
+        ],
+        [
+          30,
+          0.13464544475389165
+        ],
+        [
+          40,
+          0.13560169791041082
+        ],
+        [
+          50,
+          0.1266942400913604
+        ],
+        [
+          60,
+          0.10530472666823643
+        ],
+        [
+          70,
+          0.10535319631267322
+        ],
+        [
+          80,
+          0.10468347744210664
+        ],
+        [
+          90,
+          0.10514709806609682
+        ],
+        [
+          100,
+          0.10511638151296476
+        ]
+      ]
+    }
+  },
+  "test": {
+    "frequency": [
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00051",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.01788800609365544,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 33,
+        "rank_last": 88
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.01788800609365544,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 33,
+        "rank_last": 88
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.01861390208077918,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 31,
+        "rank_last": 86
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00217",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.018122427039380783,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 32,
+        "rank_last": 88
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00197",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.012169490562851446,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 74,
+        "rank_last": 91
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.022661116205048418,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 76
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00219",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.01029251088248077,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 88,
+        "rank_last": 107
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00037",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.010621675860089597,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 85,
+        "rank_last": 104
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00140",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.022661116205048418,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 76
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00121",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.010502272463483044,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 87,
+        "rank_last": 104
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00136",
+        "unseen_endpoint": true,
+        "candidates": 106,
+        "mrr": 0.01034233806616274,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 88,
+        "rank_last": 106
+      },
+      {
+        "head": "SMTS01655",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00192",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.010614079261336354,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 86,
+        "rank_last": 103
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.15651927437641724,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00131",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.06466594693704188,
+        "hits1": 0.0,
+        "hits10": 0.07142857142857142,
+        "rank_first": 10,
+        "rank_last": 23
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00137",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.15651927437641724,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00218",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.01029251088248077,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 88,
+        "rank_last": 107
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00085",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.012169490562851446,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 74,
+        "rank_last": 91
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00128",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.06776229121531316,
+        "hits1": 0.0,
+        "hits10": 0.13333333333333333,
+        "rank_first": 9,
+        "rank_last": 23
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00138",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.018488995954336798,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 31,
+        "rank_last": 87
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00123",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.010502272463483044,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 87,
+        "rank_last": 104
+      },
+      {
+        "head": "SMTS00183",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 103,
+        "mrr": 0.16887526054192717,
+        "hits1": 0.0,
+        "hits10": 0.8888888888888888,
+        "rank_first": 3,
+        "rank_last": 11
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00012",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.010790218769846925,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 84,
+        "rank_last": 102
+      },
+      {
+        "head": "SMTS01669",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00036",
+        "unseen_endpoint": false,
+        "candidates": 108,
+        "mrr": 0.04482960382634408,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 32
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00124",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.010790218769846925,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 84,
+        "rank_last": 102
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 102,
+        "mrr": 0.01940717849318857,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 84
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00089",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.012169490562851446,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 74,
+        "rank_last": 91
+      },
+      {
+        "head": "SMTS00808",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00187",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.010736144724558461,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 84,
+        "rank_last": 103
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00056",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.31432980599647264,
+        "hits1": 0.1111111111111111,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 9
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00190",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.06466594693704188,
+        "hits1": 0.0,
+        "hits10": 0.07142857142857142,
+        "rank_first": 10,
+        "rank_last": 23
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00208",
+        "unseen_endpoint": true,
+        "candidates": 105,
+        "mrr": 0.010509631042162425,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 86,
+        "rank_last": 105
+      },
+      {
+        "head": "SMTS01333",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.75,
+        "hits1": 0.5,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 2
+      },
+      {
+        "head": "SMTS01556",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.06088643790849673,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 18
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.06088643790849673,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 18
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.10430482216196503,
+        "hits1": 0.0,
+        "hits10": 0.5714285714285714,
+        "rank_first": 7,
+        "rank_last": 13
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 10,
+        "mrr": 0.16984126984126982,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 7
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_herb",
+        "tail": "SMHB00458",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.06937957875457876,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 13,
+        "rank_last": 16
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02005",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.025754292239599384,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 43
+      },
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_target",
+        "tail": "SMTT00775",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.02487310462838933,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 46
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 44,
+        "mrr": 0.025811606144504503,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 34,
+        "rank_last": 44
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_target",
+        "tail": "SMTT03187",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.028439957104313112,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 30,
+        "rank_last": 41
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 43,
+        "mrr": 0.025754292239599384,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 43
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT00065",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.08528317318121734,
+        "hits1": 0.0,
+        "hits10": 0.26666666666666666,
+        "rank_first": 3,
+        "rank_last": 32
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.025811606144504503,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 34,
+        "rank_last": 44
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.08528317318121734,
+        "hits1": 0.0,
+        "hits10": 0.26666666666666666,
+        "rank_first": 3,
+        "rank_last": 32
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_target",
+        "tail": "SMTT01554",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.02453689336084031,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 36,
+        "rank_last": 46
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01125",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.3611111111111111,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 4
+      },
+      {
+        "head": "SMHB00361",
+        "relation": "herb_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 36,
+        "mrr": 0.03260009264010293,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 26,
+        "rank_last": 36
+      },
+      {
+        "head": "SMHB00058",
+        "relation": "herb_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 37,
+        "mrr": 0.03213567050567994,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 26,
+        "rank_last": 37
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 34,
+        "mrr": 0.03297378427879843,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 34
+      },
+      {
+        "head": "SMHB00580",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 49,
+        "mrr": 0.03632480925988801,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 20,
+        "rank_last": 37
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.18988095238095237,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 7
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT01562",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.027227055564710792,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 32,
+        "rank_last": 42
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01324",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.03297378427879843,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 34
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01555",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.18988095238095237,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 7
+      },
+      {
+        "head": "SMHB00093",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.75,
+        "hits1": 0.5,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00359",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.04482960382634408,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 32
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT02131",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.08064851814851814,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 14
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00011",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.03297378427879843,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 34
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT00230",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.29,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 6
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01682",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.29,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 6
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT03155",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.26111111111111107,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 5
+      },
+      {
+        "head": "SMHB00077",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.16593915343915344,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 9
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.15863095238095237,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 8
+      }
+    ],
+    "42": [
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00051",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.030303030303030304,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 33,
+        "rank_last": 33
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.02040816326530612,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 49,
+        "rank_last": 49
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00217",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.05263157894736842,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 19,
+        "rank_last": 19
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00197",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.05263157894736842,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 19,
+        "rank_last": 19
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.1111111111111111,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 9,
+        "rank_last": 9
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00219",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.0125,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 80,
+        "rank_last": 80
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00037",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.017241379310344827,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 58,
+        "rank_last": 58
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00140",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.02702702702702703,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 37,
+        "rank_last": 37
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00121",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.034482758620689655,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 29
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00136",
+        "unseen_endpoint": true,
+        "candidates": 106,
+        "mrr": 0.024390243902439025,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 41,
+        "rank_last": 41
+      },
+      {
+        "head": "SMTS01655",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00192",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.030303030303030304,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 33,
+        "rank_last": 33
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00131",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.043478260869565216,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 23
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00137",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.041666666666666664,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 24,
+        "rank_last": 24
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00218",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.02040816326530612,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 49,
+        "rank_last": 49
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00085",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.02857142857142857,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 35
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00128",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.029411764705882353,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 34,
+        "rank_last": 34
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00138",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.03571428571428571,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 28,
+        "rank_last": 28
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00123",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.058823529411764705,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 17,
+        "rank_last": 17
+      },
+      {
+        "head": "SMTS00183",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 103,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00012",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.01639344262295082,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 61,
+        "rank_last": 61
+      },
+      {
+        "head": "SMTS01669",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00036",
+        "unseen_endpoint": false,
+        "candidates": 108,
+        "mrr": 0.011235955056179775,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 89,
+        "rank_last": 89
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00124",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.012987012987012988,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 77,
+        "rank_last": 77
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 102,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00089",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.02857142857142857,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 35
+      },
+      {
+        "head": "SMTS00808",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00187",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.012195121951219513,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 82,
+        "rank_last": 82
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00056",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00190",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00208",
+        "unseen_endpoint": true,
+        "candidates": 105,
+        "mrr": 0.024390243902439025,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 41,
+        "rank_last": 41
+      },
+      {
+        "head": "SMTS01333",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS01556",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.14285714285714285,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 7,
+        "rank_last": 7
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.16666666666666666,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 6,
+        "rank_last": 6
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 10,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_herb",
+        "tail": "SMHB00458",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02005",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.125,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 8,
+        "rank_last": 8
+      },
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_target",
+        "tail": "SMTT00775",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.125,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 8,
+        "rank_last": 8
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 44,
+        "mrr": 0.034482758620689655,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 29
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_target",
+        "tail": "SMTT03187",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.03125,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 32,
+        "rank_last": 32
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 43,
+        "mrr": 0.041666666666666664,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 24,
+        "rank_last": 24
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT00065",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.07692307692307693,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 13,
+        "rank_last": 13
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_target",
+        "tail": "SMTT01554",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.023255813953488372,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 43,
+        "rank_last": 43
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01125",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMHB00361",
+        "relation": "herb_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 36,
+        "mrr": 0.03571428571428571,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 28,
+        "rank_last": 28
+      },
+      {
+        "head": "SMHB00058",
+        "relation": "herb_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 37,
+        "mrr": 0.034482758620689655,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 29
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.09090909090909091,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 11
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 34,
+        "mrr": 0.03333333333333333,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 30,
+        "rank_last": 30
+      },
+      {
+        "head": "SMHB00580",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 49,
+        "mrr": 0.02040816326530612,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 49,
+        "rank_last": 49
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT01562",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.045454545454545456,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 22,
+        "rank_last": 22
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01324",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.09090909090909091,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 11
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01555",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.07692307692307693,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 13,
+        "rank_last": 13
+      },
+      {
+        "head": "SMHB00093",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00359",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT02131",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00011",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.038461538461538464,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 26,
+        "rank_last": 26
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT00230",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01682",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT03155",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.045454545454545456,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 22,
+        "rank_last": 22
+      },
+      {
+        "head": "SMHB00077",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      }
+    ],
+    "43": [
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00051",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.01,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 100,
+        "rank_last": 100
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.01639344262295082,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 61,
+        "rank_last": 61
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.01639344262295082,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 61,
+        "rank_last": 61
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00217",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.017543859649122806,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 57,
+        "rank_last": 57
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00197",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.017543859649122806,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 57,
+        "rank_last": 57
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.029411764705882353,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 34,
+        "rank_last": 34
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00219",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.01098901098901099,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 91,
+        "rank_last": 91
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00037",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.012345679012345678,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 81,
+        "rank_last": 81
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00140",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.037037037037037035,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 27
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00121",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.025,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 40,
+        "rank_last": 40
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00136",
+        "unseen_endpoint": true,
+        "candidates": 106,
+        "mrr": 0.01818181818181818,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 55,
+        "rank_last": 55
+      },
+      {
+        "head": "SMTS01655",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00192",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.022222222222222223,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 45,
+        "rank_last": 45
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.04,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 25,
+        "rank_last": 25
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00131",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00137",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.03225806451612903,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 31,
+        "rank_last": 31
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00218",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.027777777777777776,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 36,
+        "rank_last": 36
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00085",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.015625,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 64,
+        "rank_last": 64
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00128",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00138",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.02631578947368421,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 38,
+        "rank_last": 38
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00123",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.018867924528301886,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 53,
+        "rank_last": 53
+      },
+      {
+        "head": "SMTS00183",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 103,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00012",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.010416666666666666,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 96,
+        "rank_last": 96
+      },
+      {
+        "head": "SMTS01669",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00036",
+        "unseen_endpoint": false,
+        "candidates": 108,
+        "mrr": 0.017241379310344827,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 58,
+        "rank_last": 58
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00124",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.01282051282051282,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 78,
+        "rank_last": 78
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 102,
+        "mrr": 0.16666666666666666,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 6,
+        "rank_last": 6
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00089",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.014285714285714285,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 70,
+        "rank_last": 70
+      },
+      {
+        "head": "SMTS00808",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00187",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.0125,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 80,
+        "rank_last": 80
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00056",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00190",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00208",
+        "unseen_endpoint": true,
+        "candidates": 105,
+        "mrr": 0.06666666666666667,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 15
+      },
+      {
+        "head": "SMTS01333",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMTS01556",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.09090909090909091,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 11
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.08333333333333333,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 12,
+        "rank_last": 12
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 10,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_herb",
+        "tail": "SMHB00458",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.0625,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 16,
+        "rank_last": 16
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02005",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.02631578947368421,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 38,
+        "rank_last": 38
+      },
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_target",
+        "tail": "SMTT00775",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.09090909090909091,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 11
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 44,
+        "mrr": 0.02857142857142857,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 35
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_target",
+        "tail": "SMTT03187",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 43,
+        "mrr": 0.06666666666666667,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 15
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT00065",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.05555555555555555,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 18,
+        "rank_last": 18
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_target",
+        "tail": "SMTT01554",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.07142857142857142,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 14,
+        "rank_last": 14
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01125",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00361",
+        "relation": "herb_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 36,
+        "mrr": 0.045454545454545456,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 22,
+        "rank_last": 22
+      },
+      {
+        "head": "SMHB00058",
+        "relation": "herb_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 37,
+        "mrr": 0.037037037037037035,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 27
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 34,
+        "mrr": 0.05555555555555555,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 18,
+        "rank_last": 18
+      },
+      {
+        "head": "SMHB00580",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 49,
+        "mrr": 0.043478260869565216,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 23
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.16666666666666666,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 6,
+        "rank_last": 6
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT01562",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.03571428571428571,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 28,
+        "rank_last": 28
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01324",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.03225806451612903,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 31,
+        "rank_last": 31
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01555",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.029411764705882353,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 34,
+        "rank_last": 34
+      },
+      {
+        "head": "SMHB00093",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMHB00359",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.037037037037037035,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 27,
+        "rank_last": 27
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT02131",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.05,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 20,
+        "rank_last": 20
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00011",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.041666666666666664,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 24,
+        "rank_last": 24
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.043478260869565216,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 23
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT00230",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01682",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.16666666666666666,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 6,
+        "rank_last": 6
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT03155",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.14285714285714285,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 7,
+        "rank_last": 7
+      },
+      {
+        "head": "SMHB00077",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.05263157894736842,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 19,
+        "rank_last": 19
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.14285714285714285,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 7,
+        "rank_last": 7
+      }
+    ],
+    "44": [
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00051",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.034482758620689655,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 29
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.043478260869565216,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 23,
+        "rank_last": 23
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 106,
+        "mrr": 0.14285714285714285,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 7,
+        "rank_last": 7
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00217",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.01020408163265306,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 98,
+        "rank_last": 98
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00197",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.014705882352941176,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 68,
+        "rank_last": 68
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00134",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.0196078431372549,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 51,
+        "rank_last": 51
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00219",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.023255813953488372,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 43,
+        "rank_last": 43
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00037",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.014084507042253521,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 71,
+        "rank_last": 71
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00140",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 0.1111111111111111,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 9,
+        "rank_last": 9
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00121",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.0136986301369863,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 73,
+        "rank_last": 73
+      },
+      {
+        "head": "SMTS01408",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00136",
+        "unseen_endpoint": true,
+        "candidates": 106,
+        "mrr": 0.023809523809523808,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 42,
+        "rank_last": 42
+      },
+      {
+        "head": "SMTS01655",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00192",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.017241379310344827,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 58,
+        "rank_last": 58
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.02040816326530612,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 49,
+        "rank_last": 49
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00131",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00137",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.02,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 50,
+        "rank_last": 50
+      },
+      {
+        "head": "SMTS01542",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00218",
+        "unseen_endpoint": true,
+        "candidates": 107,
+        "mrr": 0.02702702702702703,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 37,
+        "rank_last": 37
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00085",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.018518518518518517,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 54,
+        "rank_last": 54
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00128",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00138",
+        "unseen_endpoint": false,
+        "candidates": 107,
+        "mrr": 0.05555555555555555,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 18,
+        "rank_last": 18
+      },
+      {
+        "head": "SMTS00139",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00123",
+        "unseen_endpoint": true,
+        "candidates": 104,
+        "mrr": 0.013888888888888888,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 72,
+        "rank_last": 72
+      },
+      {
+        "head": "SMTS00183",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00191",
+        "unseen_endpoint": false,
+        "candidates": 103,
+        "mrr": 0.05555555555555555,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 18,
+        "rank_last": 18
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00012",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.016129032258064516,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 62,
+        "rank_last": 62
+      },
+      {
+        "head": "SMTS01669",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00036",
+        "unseen_endpoint": false,
+        "candidates": 108,
+        "mrr": 0.011764705882352941,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 85,
+        "rank_last": 85
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00124",
+        "unseen_endpoint": true,
+        "candidates": 102,
+        "mrr": 0.02,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 50,
+        "rank_last": 50
+      },
+      {
+        "head": "SMTS00046",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00165",
+        "unseen_endpoint": false,
+        "candidates": 102,
+        "mrr": 0.017543859649122806,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 57,
+        "rank_last": 57
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00089",
+        "unseen_endpoint": true,
+        "candidates": 91,
+        "mrr": 0.011627906976744186,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 86,
+        "rank_last": 86
+      },
+      {
+        "head": "SMTS00808",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00187",
+        "unseen_endpoint": true,
+        "candidates": 103,
+        "mrr": 0.010309278350515464,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 97,
+        "rank_last": 97
+      },
+      {
+        "head": "SMTS00970",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00056",
+        "unseen_endpoint": false,
+        "candidates": 95,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00190",
+        "unseen_endpoint": false,
+        "candidates": 98,
+        "mrr": 0.016666666666666666,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 60,
+        "rank_last": 60
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_syndrome",
+        "tail": "SMSY00208",
+        "unseen_endpoint": true,
+        "candidates": 105,
+        "mrr": 0.01694915254237288,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 59,
+        "rank_last": 59
+      },
+      {
+        "head": "SMTS01333",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.08333333333333333,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 12,
+        "rank_last": 12
+      },
+      {
+        "head": "SMTS01556",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMTS01707",
+        "relation": "symptom_herb",
+        "tail": "SMHB00187",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMTS00732",
+        "relation": "symptom_herb",
+        "tail": "SMHB00361",
+        "unseen_endpoint": false,
+        "candidates": 18,
+        "mrr": 0.0625,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 16,
+        "rank_last": 16
+      },
+      {
+        "head": "SMTS00577",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 17,
+        "mrr": 0.125,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 8,
+        "rank_last": 8
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_herb",
+        "tail": "SMHB00580",
+        "unseen_endpoint": false,
+        "candidates": 10,
+        "mrr": 0.1,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 10,
+        "rank_last": 10
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_herb",
+        "tail": "SMHB00458",
+        "unseen_endpoint": false,
+        "candidates": 16,
+        "mrr": 0.1111111111111111,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 9,
+        "rank_last": 9
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02005",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.023809523809523808,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 42,
+        "rank_last": 42
+      },
+      {
+        "head": "SMTS00826",
+        "relation": "symptom_target",
+        "tail": "SMTT00775",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMTS01235",
+        "relation": "symptom_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 44,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMTS00213",
+        "relation": "symptom_target",
+        "tail": "SMTT03187",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.030303030303030304,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 33,
+        "rank_last": 33
+      },
+      {
+        "head": "SMTS01027",
+        "relation": "symptom_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 43,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT00065",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.04,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 25,
+        "rank_last": 25
+      },
+      {
+        "head": "SMTS00573",
+        "relation": "symptom_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.024390243902439025,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 41,
+        "rank_last": 41
+      },
+      {
+        "head": "SMTS00292",
+        "relation": "symptom_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 44,
+        "mrr": 0.047619047619047616,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 21,
+        "rank_last": 21
+      },
+      {
+        "head": "SMTS01007",
+        "relation": "symptom_target",
+        "tail": "SMTT01554",
+        "unseen_endpoint": false,
+        "candidates": 46,
+        "mrr": 0.0625,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 16,
+        "rank_last": 16
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01125",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.3333333333333333,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 3,
+        "rank_last": 3
+      },
+      {
+        "head": "SMHB00361",
+        "relation": "herb_target",
+        "tail": "SMTT02205",
+        "unseen_endpoint": true,
+        "candidates": 36,
+        "mrr": 0.02857142857142857,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 35,
+        "rank_last": 35
+      },
+      {
+        "head": "SMHB00058",
+        "relation": "herb_target",
+        "tail": "SMTT02478",
+        "unseen_endpoint": false,
+        "candidates": 37,
+        "mrr": 0.03333333333333333,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 30,
+        "rank_last": 30
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT02609",
+        "unseen_endpoint": true,
+        "candidates": 34,
+        "mrr": 0.03333333333333333,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 30,
+        "rank_last": 30
+      },
+      {
+        "head": "SMHB00580",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 49,
+        "mrr": 0.021739130434782608,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 46,
+        "rank_last": 46
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT01562",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.09090909090909091,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 11,
+        "rank_last": 11
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01324",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.0625,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 16,
+        "rank_last": 16
+      },
+      {
+        "head": "SMHB00187",
+        "relation": "herb_target",
+        "tail": "SMTT01555",
+        "unseen_endpoint": false,
+        "candidates": 35,
+        "mrr": 0.05,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 20,
+        "rank_last": 20
+      },
+      {
+        "head": "SMHB00093",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00359",
+        "relation": "herb_target",
+        "tail": "SMTT03475",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.034482758620689655,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 29,
+        "rank_last": 29
+      },
+      {
+        "head": "SMHB00129",
+        "relation": "herb_target",
+        "tail": "SMTT02131",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 0.06666666666666667,
+        "hits1": 0.0,
+        "hits10": 0.0,
+        "rank_first": 15,
+        "rank_last": 15
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT00011",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.125,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 8,
+        "rank_last": 8
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT00361",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.2,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 5,
+        "rank_last": 5
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT00230",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.16666666666666666,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 6,
+        "rank_last": 6
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01682",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00432",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 38,
+        "mrr": 0.5,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 2,
+        "rank_last": 2
+      },
+      {
+        "head": "SMHB00458",
+        "relation": "herb_target",
+        "tail": "SMTT03155",
+        "unseen_endpoint": false,
+        "candidates": 41,
+        "mrr": 0.1111111111111111,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 9,
+        "rank_last": 9
+      },
+      {
+        "head": "SMHB00077",
+        "relation": "herb_target",
+        "tail": "SMTT02668",
+        "unseen_endpoint": false,
+        "candidates": 42,
+        "mrr": 1.0,
+        "hits1": 1.0,
+        "hits10": 1.0,
+        "rank_first": 1,
+        "rank_last": 1
+      },
+      {
+        "head": "SMHB00462",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 43,
+        "mrr": 0.25,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 4,
+        "rank_last": 4
+      },
+      {
+        "head": "SMHB00388",
+        "relation": "herb_target",
+        "tail": "SMTT01712",
+        "unseen_endpoint": false,
+        "candidates": 34,
+        "mrr": 0.14285714285714285,
+        "hits1": 0.0,
+        "hits10": 1.0,
+        "rank_first": 7,
+        "rank_last": 7
+      }
+    ]
+  },
+  "summary": {
+    "frequency": {
+      "mrr": 0.1606248305534032,
+      "hits1": 0.08986928104575163,
+      "hits10": 0.3127917833800187
+    },
+    "42": {
+      "mrr": 0.22442340684601447,
+      "hits1": 0.1323529411764706,
+      "hits10": 0.4264705882352941
+    },
+    "43": {
+      "mrr": 0.1347428253194298,
+      "hits1": 0.04411764705882353,
+      "hits10": 0.27941176470588236
+    },
+    "44": {
+      "mrr": 0.1697777186061771,
+      "hits1": 0.07352941176470588,
+      "hits10": 0.38235294117647056
+    }
+  },
+  "filtered_two_hop": {
+    "42": [
+      {
+        "symptom": "SMTS01333",
+        "gold": "SMHB00187",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00462"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00458"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00432"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01556",
+        "gold": "SMHB00361",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS01707",
+        "gold": "SMHB00187",
+        "reachable_without_beam": true,
+        "rank": 3,
+        "ranked_paths": [
+          [
+            "SMTS01707",
+            "SMTT01590",
+            "SMHB00499"
+          ],
+          [
+            "SMTS01707",
+            "SMTT01884",
+            "SMHB00432"
+          ],
+          [
+            "SMTS01707",
+            "SMTT02871",
+            "SMHB00187"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00732",
+        "gold": "SMHB00361",
+        "reachable_without_beam": true,
+        "rank": 2,
+        "ranked_paths": [
+          [
+            "SMTS00732",
+            "SMTT01579",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00732",
+            "SMTT02247",
+            "SMHB00361"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00577",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS00213",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS00213",
+            "SMTT01933",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00213",
+            "SMTT02402",
+            "SMHB00458"
+          ],
+          [
+            "SMTS00213",
+            "SMTT01934",
+            "SMHB00058"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01027",
+        "gold": "SMHB00458",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01027",
+            "SMTT00250",
+            "SMHB00077"
+          ]
+        ]
+      }
+    ],
+    "43": [
+      {
+        "symptom": "SMTS01333",
+        "gold": "SMHB00187",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00462"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00432"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00458"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01556",
+        "gold": "SMHB00361",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS01707",
+        "gold": "SMHB00187",
+        "reachable_without_beam": true,
+        "rank": 2,
+        "ranked_paths": [
+          [
+            "SMTS01707",
+            "SMTT01590",
+            "SMHB00499"
+          ],
+          [
+            "SMTS01707",
+            "SMTT02871",
+            "SMHB00187"
+          ],
+          [
+            "SMTS01707",
+            "SMTT01884",
+            "SMHB00432"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00732",
+        "gold": "SMHB00361",
+        "reachable_without_beam": true,
+        "rank": 2,
+        "ranked_paths": [
+          [
+            "SMTS00732",
+            "SMTT01579",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00732",
+            "SMTT02247",
+            "SMHB00361"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00577",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS00213",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS00213",
+            "SMTT02402",
+            "SMHB00458"
+          ],
+          [
+            "SMTS00213",
+            "SMTT01933",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00213",
+            "SMTT01934",
+            "SMHB00058"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01027",
+        "gold": "SMHB00458",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01027",
+            "SMTT00250",
+            "SMHB00077"
+          ]
+        ]
+      }
+    ],
+    "44": [
+      {
+        "symptom": "SMTS01333",
+        "gold": "SMHB00187",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00458"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00432"
+          ],
+          [
+            "SMTS01333",
+            "SMTT01803",
+            "SMHB00462"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01556",
+        "gold": "SMHB00361",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS01707",
+        "gold": "SMHB00187",
+        "reachable_without_beam": true,
+        "rank": 2,
+        "ranked_paths": [
+          [
+            "SMTS01707",
+            "SMTT01590",
+            "SMHB00499"
+          ],
+          [
+            "SMTS01707",
+            "SMTT02871",
+            "SMHB00187"
+          ],
+          [
+            "SMTS01707",
+            "SMTT01884",
+            "SMHB00432"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00732",
+        "gold": "SMHB00361",
+        "reachable_without_beam": true,
+        "rank": 2,
+        "ranked_paths": [
+          [
+            "SMTS00732",
+            "SMTT01579",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00732",
+            "SMTT02247",
+            "SMHB00361"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS00577",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": []
+      },
+      {
+        "symptom": "SMTS00213",
+        "gold": "SMHB00580",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS00213",
+            "SMTT01933",
+            "SMHB00388"
+          ],
+          [
+            "SMTS00213",
+            "SMTT01934",
+            "SMHB00058"
+          ],
+          [
+            "SMTS00213",
+            "SMTT02402",
+            "SMHB00458"
+          ]
+        ]
+      },
+      {
+        "symptom": "SMTS01027",
+        "gold": "SMHB00458",
+        "reachable_without_beam": false,
+        "rank": null,
+        "ranked_paths": [
+          [
+            "SMTS01027",
+            "SMTT00250",
+            "SMHB00077"
+          ]
+        ]
+      }
+    ]
+  }
+}

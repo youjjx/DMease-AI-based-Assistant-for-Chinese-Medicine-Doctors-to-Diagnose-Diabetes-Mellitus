@@ -1,0 +1,16 @@
+{
+  "scope": "Public evidence retrieval. Objective, masks, STOP and molecular weight match V5.",
+  "parent": "05a0ea5fb1f0fe2336189983f4e869561e04e738",
+  "seeds": [42, 43, 44],
+  "train_validation": "V5 original train and validation splits; V5 test is historical diagnostic evidence.",
+  "test": "First 96 symptom bases by SHA-256 with v6-holdout salt, excluding all v1/v2/v4/v5 splits. Two V5-style constraint profiles per base. No model tuning on these results.",
+  "model": "Single additive cubic spline KAN over nine shared candidate features from V5. Zero parameters at initialization, no fixed immediate-gain skip, search or greedy verification. Immediate gain is provided as an input to both generations of network.",
+  "arms": ["continuation regret and immediate gain teacher followed by PPO", "same actor trained from zero with PPO only"],
+  "warm_epochs": 24,
+  "ppo_iterations": 30,
+  "episodes": 20,
+  "validation_interval": 5,
+  "selection": "Best positive PPO iteration on validation per seed; ties earlier. Compare warm checkpoint separately. Keep all seeds and existing application default.",
+  "primary": "Mean compact teacher+PPO minus greedy, paired by symptom base after averaging profiles and seeds; 95% bootstrap interval. Other comparisons exploratory.",
+  "mechanism": "Optimal attainable continuation score before minus after each selected action, including STOP. Sum must equal terminal exact regret within 1e-6."
+}

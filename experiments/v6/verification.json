@@ -1,0 +1,61 @@
+{
+  "trajectories": 3456,
+  "actions": 19368,
+  "max_step_loss_replay_error": 0.0,
+  "query_groups": 96,
+  "hard_violations": 0,
+  "sum_of_positive_regrets_by_action_type": {
+    "greedy": {
+      "positive_gain": 0.36070547862909746,
+      "stop": 5.228022738057447e-07
+    },
+    "compact_teacher": {
+      "positive_gain": 1.2288676510564982,
+      "stop": 1.2837350373828826e-06,
+      "nonpositive_gain": 0.23990954458713531
+    },
+    "compact_teacher_ppo": {
+      "positive_gain": 1.2548532249173148,
+      "stop": 1.2852946923436193e-06,
+      "nonpositive_gain": 0.14552775397896767
+    },
+    "compact_ppo_only": {
+      "positive_gain": 2.189030310651287,
+      "nonpositive_gain": 8.139946962543764
+    },
+    "v5_teacher": {
+      "positive_gain": 2.8298025744423874,
+      "stop": 0.6089215894147432,
+      "nonpositive_gain": 0.6895149871706963
+    },
+    "v5_final": {
+      "positive_gain": 4.016368173512939,
+      "stop": 1.316619902269289,
+      "nonpositive_gain": 1.8129982650279999
+    },
+    "v5_deployed": {
+      "positive_gain": 1.0339023208866518,
+      "stop": 0.5096419089891309,
+      "nonpositive_gain": 0.09918399155139918
+    },
+    "compact_deployed": {
+      "positive_gain": 0.4095624358858914,
+      "stop": 4.2568643909834947e-07,
+      "nonpositive_gain": 0.03564813360571861
+    }
+  },
+  "graph_split_sizes": {
+    "train": 319,
+    "validation": 68,
+    "test": 68
+  },
+  "planning_files_sha256": {
+    "trajectories.json": "aa2af8446b9e349a015441ab0c4b34c83d6f7c949f3333fd1e7e965281c3297b",
+    "selection.json": "adc328afdeb13fd7c52c9aff9f0295a1b42ff653ac37dbe9e2cb1ae7f7cf62e4",
+    "protocol.json": "a94831d3784ea3fb80e84c6a39839c687b437af0bc409983cdd3ee7f03431272",
+    "planning_summary.json": "73f64b7d765dfbf26039f398c2889318f4a043965de023a4b61f23bf115b3a63",
+    "deployment.json": "e8b28f33a3594694bf4cb687bebdbde706247f9b498f432d747773aa18a03709",
+    "teacher_diagnostics.json": "ba38745a0865785089b1aa987f32ce79f20c278fdb25790481d2112ee4ce649a",
+    "link_prediction.json": "101b9abf034383a40854851685ab98b49238fdcb0e2e758946d92fff8013be92"
+  }
+}

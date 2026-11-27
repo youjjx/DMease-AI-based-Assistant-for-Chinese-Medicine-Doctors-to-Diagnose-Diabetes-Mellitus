@@ -23,7 +23,7 @@ def build_parser() -> argparse.ArgumentParser:
     analyze_parser.add_argument("--checkpoint", default="models/public_evidence_kan_ppo.pt")
     analyze_parser.add_argument("--exclude", nargs="*", default=[])
     analyze_parser.add_argument("--top", type=int, default=8)
-    analyze_parser.add_argument("--strategy", choices=["greedy", "kan", "molecular_greedy", "molecular_kan", "molecular_guarded"], default=None)
+    analyze_parser.add_argument("--strategy", choices=["greedy", "kan", "molecular_greedy", "molecular_kan", "molecular_guarded", "molecular_compact"], default=None)
     subparsers.add_parser("patients", help="List patient IDs in PatientDB")
 
     infer_parser = subparsers.add_parser("infer", help="Run single-patient inference")

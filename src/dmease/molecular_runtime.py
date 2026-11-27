@@ -7,6 +7,7 @@ import numpy as np
 import torch
 
 from .molecular_planning import MolecularEvidence, MolecularEnvironment
+from .compact_planner import CompactPlanner
 from .planning_v4 import PlanningPolicy, greedy_action
 from .types import HerbRecommendation
 
@@ -39,13 +40,21 @@ def load_policy(root, graph, chemistry, final=True):
 def trajectory(env,policy=None):
     env.reset();steps=[];stop='达到候选数量或合法候选限制'
     while not env.done:
-        probability=None;sensitivity={}
+        probability=None;sensitivity={};action_sensitivity={}
         if policy is not None:
             obs,features,mask=env.state();obs=obs.detach().requires_grad_(True)
+            compact = isinstance(policy, CompactPlanner)
+            features = features.detach().requires_grad_(compact)
             distribution,_=policy.distribution(obs[None],features[None],mask[None]);action=int(distribution.probs.argmax())
             probability=float(distribution.probs[0,action].detach())
-            derivative=torch.autograd.grad(distribution.log_prob(torch.tensor([action])).sum(),obs)[0]
-            sensitivity={s['name']:float(derivative[i]) for i,s in enumerate(env.graph.symptoms) if env.base.initial[i]>0}
+            logprob = distribution.log_prob(torch.tensor([action])).sum()
+            if compact:
+                derivative = torch.autograd.grad(logprob, features)[0][action]
+                action_sensitivity = dict(zip(("objective_gain", "symptom_gain", "target_gain", "molecular_gain"),
+                                              derivative[:4].tolist()))
+            else:
+                derivative=torch.autograd.grad(logprob,obs)[0]
+                sensitivity={s['name']:float(derivative[i]) for i,s in enumerate(env.graph.symptoms) if env.base.initial[i]>0}
         else:action=greedy_action(env)
         if action==env.stop:
             env.step(action);stop='策略选择停止';break
@@ -54,15 +63,18 @@ def trajectory(env,policy=None):
         steps.append({'step':len(steps)+1,'action':action,'herb':env.graph.herbs[action]['name'],
             'marginal_evidence_gain':reward,'molecular_index_before':before[3],'molecular_index_after':after[3],
             'policy_probability':probability,'local_symptom_gradient':sensitivity,
+            **({'local_action_feature_gradient':action_sensitivity} if action_sensitivity else {}),
             'residual_evidence':{s['name']:float(env.base.initial[i]*(1-covered[i])) for i,s in enumerate(env.graph.symptoms) if env.base.initial[i]>0},
             'molecular_paths':[row for row in env.chemistry.trace(action,env.mode)
                                if env.requested[env.chemistry.channel_index[row['channel']]]]})
     return {**env.explain(),'steps':steps,'stop_reason':stop,
-            'sensitivity_scope':'Partial derivative of log policy probability w.r.t. symptom observation coordinates, holding derived action features fixed; not a causal/clinical attribution'}
+            'sensitivity_scope':('Partial derivatives of log policy probability with respect to the chosen candidate evidence deltas'
+                                 if isinstance(policy, CompactPlanner) else
+                                 'Partial derivative of log policy probability w.r.t. symptom observation coordinates, holding derived action features fixed; not a causal/clinical attribution')}
 
 
 def recommend(graph, task, root, strategy='molecular_kan', weight=.35, mode='combined'):
-    if strategy not in ('molecular_kan','molecular_greedy','molecular_guarded','molecular_selected'):
+    if strategy not in ('molecular_kan','molecular_greedy','molecular_guarded','molecular_selected','molecular_compact'):
         raise ValueError('未知分子推荐策略。')
     if set(task.get('symptoms',{}))-set(graph.snames) or not graph.vector(task.get('symptoms',{})).any():
         raise ValueError('分子推荐需要至少一个当前词表中的阳性症状，请核对输入。')
@@ -75,7 +87,20 @@ def recommend(graph, task, root, strategy='molecular_kan', weight=.35, mode='com
     root=Path(root);chem=MolecularEvidence(root/'experiments/v5/molecular_bundle.json',graph)
     env=MolecularEnvironment(graph,task,chem,weight=weight,mode=mode)
     policy=None;metadata={}
-    if strategy!='molecular_greedy':
+    if strategy == 'molecular_compact':
+        metadata = read(root/'experiments/v6/deployment.json')
+        path = root/'models/compact_planning.pt'
+        if (metadata['graph'] != graph.fingerprint or metadata['chemistry'] != chem.fingerprint or
+            metadata['checkpoint_sha256'] != hashlib.sha256(path.read_bytes()).hexdigest()):
+            raise ValueError('紧凑型策略与已验证的模型或证据版本不匹配。')
+        for filename, expected in metadata['source_lf_sha256'].items():
+            source = (root/filename).read_text(encoding='utf8').encode()
+            if hashlib.sha256(source).hexdigest() != expected:
+                raise ValueError('紧凑型策略的特征计算或模型实现与训练版本不匹配。')
+        policy = CompactPlanner(env.observation_dim)
+        policy.load_state_dict(torch.load(path, weights_only=True, map_location='cpu'))
+        policy.eval()
+    elif strategy!='molecular_greedy':
         policy,metadata=load_policy(root,graph,chem,final=strategy!='molecular_selected')
     result=trajectory(env,policy);result.update(strategy=strategy,mode=strategy,model=metadata,
         evidence_mode=mode,task=task,used='greedy' if policy is None else 'network')

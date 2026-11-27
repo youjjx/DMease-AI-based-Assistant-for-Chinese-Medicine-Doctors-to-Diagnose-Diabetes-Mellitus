@@ -4,3 +4,5 @@ models/planning_v4/*.pt binary
 experiments/v5/*.json text eol=lf
 experiments/v5/**/*.json text eol=lf
 models/planning_v5/*.pt binary
+experiments/v6/*.json text eol=lf
+models/compact_planning.pt binary

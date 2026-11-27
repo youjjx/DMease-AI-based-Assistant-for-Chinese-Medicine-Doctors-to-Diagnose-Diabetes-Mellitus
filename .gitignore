@@ -25,6 +25,7 @@ checkpoints/
 !models/public_evidence_kan_ppo.pt
 !models/planning_v4/*.pt
 !models/planning_v5/*.pt
+!models/compact_planning.pt
 
 logs/
 wandb/

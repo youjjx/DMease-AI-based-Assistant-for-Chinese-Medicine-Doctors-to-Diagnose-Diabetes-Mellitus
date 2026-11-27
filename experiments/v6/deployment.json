@@ -1,0 +1,15 @@
+{
+  "run": "compact_teacher_ppo/42",
+  "iteration": 30,
+  "validation_objective": 0.5105459808327257,
+  "checkpoint_sha256": "250bd6e4322088de8082e1741c40b7defcc8ed097cd5454dfe524654deaf0a79",
+  "graph": "f9d7cca2be94fa8a5f52036de8b0ff8fe74031ce0d9b6f0ab469a9372d272af7",
+  "chemistry": "09d66cea4bc0e028352fdcf1a252f6005a241bf3d519a90d21af09166e1d1464",
+  "source_lf_sha256": {
+    "src/dmease/molecular_planning.py": "113b11765722fa388a6e20d99a53161e3383fd8586ce2b959a7276b419473d66",
+    "src/dmease/evidence_policy.py": "98243dcad03b858ff6c2107323f722d7721b56c7ec0af7507870eb0b5ad09dee",
+    "src/dmease/research_policy.py": "32398cebeb67bfac5388840a9f92660b3de91e36f026cf8ebb303918165103da",
+    "src/dmease/planning_v4.py": "c4a4b47ae141687e6364a46f55661df693ee31276ae341a7b0392c0c5d863d28",
+    "src/dmease/compact_planner.py": "1b03fe96454479a83c37c06ef29c4a81344de7a63d29dc5a403fb955126fbbe4"
+  }
+}
