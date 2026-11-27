@@ -1,31 +1,11 @@
-# Public evidence policy
+# DMease 模型文件
 
-`public_evidence_kan_ppo.pt` is the current KAN actor/critic checkpoint. It uses actual public database associations, with query tasks split before training. See `public_model_manifest.json` for the hash and `public_evidence_evaluation.json` for the complete split, validation history, test and exclusion-stress results.
+| 文件或目录 | 软件用途 |
+| --- | --- |
+| `public_evidence_kan_ppo.pt` | 根据公开关系为可用候选评分，可在辅助分析中选择 KAN/PPO 策略。模型指纹见 `public_model_manifest.json`。 |
+| `planning_v4/` | 约束规划工作区使用的模型。输入包含配对排除、剩余数量和停止动作。 |
+| `planning_v5/` | 分子推荐使用的模型，结合症状、靶点及成分亲和度证据逐步生成候选。 |
+| `compact_planning.pt` | 紧凑型分子 KAN/PPO 模型，按候选的证据增量和约束特征独立评分。 |
+| `nonclinical_kan_ppo.pt` | 使用非临床构造数据的历史模型，供显式启用的旧版流程和回归测试使用。 |
 
-The selected checkpoint is from PPO iteration 40 after 60 warm-start epochs (seed42). Three training seeds were evaluated. The validation objective does not exceed the evidence-greedy baseline, so production defaults to that baseline. KAN/PPO remains selectable for transparent comparison and gradient inspection. Models are never selected by their test-set performance.
-
-`nonclinical_kan_ppo.pt` is the historical graph-constructed regression checkpoint. The current application does not load it by default. It is only used by explicit legacy tests/workflows. Its original parameters remain in `model_manifest.json`.
-
-Neither checkpoint establishes clinical validity. Current weights optimize evidence coverage, not symptom relief or binding affinity. No learned constitution effect is claimed.
-
-## Fourth-round planning study
-
-`planning_v4/` contains selected and warm-only snapshots for three architectures
-(`residual_kan`, `residual_mlp`, `kan_without_prior`) and three seeds (42, 43, 44).
-The 18 files represent nine training runs, not 18 independent runs. Checksums,
-actor/critic parameter counts, every validation observation and the selected
-iteration are recorded in `experiments/v4/planning_training/`.
-
-A selected iteration of -1 means the initial gain prior remained best on validation;
-0 means supervised warm-up; positive values identify PPO iterations. A completed
-training run does not imply the learned update improved the policy. The optional
-conservative override uses the frozen choice in `gating_selection.json`, which may
-choose pure greedy, a warm snapshot or a selected snapshot. Margins are score
-differences, not calibrated confidence probabilities.
-
-These checkpoints require the matching graph fingerprint and fourth-round state
-definition (complete requested-pair matrix, remaining budget and explicit STOP).
-They are used through the dedicated research workspace and do not replace the
-default patient-analysis model. Training and test requests are engineering
-evidence-retrieval combinations, not clinical cases or contraindication annotations.
-The source graph attribution remains in `data/README.md`.
+默认分析使用公开证据增益策略。分子模型在加载时核对权重、特征计算版本和证据指纹。模型记录见[分子策略配置](../experiments/v5/planning_selection.json)和[紧凑型模型配置](../experiments/v6/deployment.json)。证据得分用于候选排序，临床解释需由专业人员核查。

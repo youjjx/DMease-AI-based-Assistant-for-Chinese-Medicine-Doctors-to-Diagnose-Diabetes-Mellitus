@@ -157,13 +157,12 @@ def main():
     body.append('<p>修复涉及“无明显诱因出现口渴”等非症状否定、“并非没有”的双重否定、“已消失”的后置否定、'
                 '“目前/今天”等当前状态标记，以及“夜尿频多”包含“尿频”时的重复识别。保留了另处单独提到“尿频”的独立匹配。'
                 '复杂家族史、他人症状、假设语句、不确定表达与复杂时间关系仍需扩展评价；规则无法替代论文所述大模型抽取验证。</p>')
-    body.append('<h2>7. 复现与后续实验边界</h2><p>results目录保留21份训练记录、逐查询评分、验证轨迹、模型指纹、14组参数、18组缺失关系和24组约束结果。'
+    body.append('<h2>7. 结果文件与运行方式</h2><p>results目录保留21份训练记录、逐查询评分、验证轨迹、模型指纹、14组参数、18组缺失关系和24组约束结果。'
                 'protocol.json固定方案，queries.json记录查询划分，parser_cases.json固定文本开发用例。原始数据库与试验权重独立存放；结果不包含患者资料。</p>'
                 '<pre>python scripts/run_experiments.py --seed 42\npython scripts/run_experiments.py --seed 43\npython scripts/run_experiments.py --seed 44\npython scripts/run_experiments.py --aggregate\npython scripts/evaluate_parser.py --label after\npython scripts/verify_experiment_artifacts.py\npython scripts/build_experiment_report.py</pre>'
                 '<p>训练需先按项目README取得与方案指纹一致的公开证据包。网站数据更新后不能声称与旧快照相同；报告构建只需已发布的JSON结果和matplotlib。'
                 '修复前结果对应基础提交4826e24中的解析器，在同一固定用例和证据包上运行所得，不能用当前解析器重跑并覆盖before结果。</p>'
-                '<p>尚未完成的论文级实验包括：独立病例与专家评价、亲和度模型、完整实体对齐、体质适配证据、大模型抽取及独立安全规则验证。'
-                '后续方法改动应使用新的冻结评估方案与独立测试材料；本轮测试集已被分析，不能继续作为未接触的最终测试集。</p>')
+                '<p>后续方法改动应使用新的冻结评估方案与独立测试材料；本轮测试集已被分析，不能继续作为未接触的最终测试集。</p>')
     body.append('<details><summary>运行环境与来源指纹</summary><pre>' + html.escape(json.dumps(summary["provenance"], ensure_ascii=False, indent=2)) + '</pre></details>')
     body.append('<footer>完成时间：' + html.escape(summary["completed_at"]) + ' · DMease研究记录 · 非临床评价</footer>')
     css = 'body{font:16px/1.8 "Microsoft YaHei",sans-serif;color:#25323a;margin:0 auto;padding:36px;max-width:1080px}header{border-bottom:2px solid #344b56;padding-bottom:20px}h1{font-size:30px;margin:8px 0}h2{font-size:23px;margin-top:42px}h3{font-size:18px}.eyebrow,footer{font-size:13px;color:#63737c}.notice{border-left:4px solid #63737c;background:#f4f6f7;padding:16px;margin:24px 0}table{width:100%;border-collapse:collapse;font-size:13px;margin:18px 0}th,td{border:1px solid #aab4ba;padding:8px;text-align:left}th{background:#f4f6f7}figure{margin:24px 0}img{max-width:100%;height:auto}figcaption{font-size:13px;color:#57656e}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6f7;padding:16px;font-size:12px}footer{border-top:1px solid #aab4ba;margin-top:36px;padding-top:16px}@media print{body{padding:0;font-size:11pt}table{font-size:9pt}h2{break-after:avoid}figure,tr{break-inside:avoid}details{display:none}}'

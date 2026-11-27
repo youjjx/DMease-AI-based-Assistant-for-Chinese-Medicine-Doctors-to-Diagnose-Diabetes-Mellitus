@@ -38,7 +38,7 @@ def main():
     table, chart = render.table, render.chart
     body = ['<header><p>DMease · 第三轮可复现研究</p><h1>实测亲和度、语言模型抽取与跨数据集诊断</h1><p>公开数据 · 固定划分与提示词 · 保留全部结果</p></header>',
             '<aside>本轮推进化合物亲和度预测和真实语言模型调用。化合物实验、症状抽取和数据库推荐是不同层次的证据，'
-            '不能互换为临床疗效。原论文50例糖尿病病例、医生配对结果及完整训练材料仍未取得，本报告不宣称复现原论文的数值。</aside>']
+            '不能互换为临床疗效。</aside>']
     body.append('<h2>1. 实测亲和度实验</h2><p>从ChEMBL官方接口获取人源PPARG、AKT1、INSR的精确Ki/Kd记录，'
                 '仅保留高置信单蛋白结合实验。剔除潜在重复、异常质量标记及突变体，按标准化化合物—靶点—终点聚合重复测量。'
                 '使用pK=9−log10(K/nM)，Ki与Kd分别建模。所有无环分子分到同一骨架组；骨架哈希固定划分，避免同一骨架跨训练、验证和测试。</p>')
@@ -171,14 +171,7 @@ def main():
     body.append(f'<p>选中方案的外部首候选命中率为{after["external_transfer"]["top1"]:.1%}，原基线为{before["external_transfer"]["top1"]:.1%}。'
                 f'高频类别（每类训练≥1000条）准确率从{before["frequency_bands"][-1]["accuracy"]:.1%}变为'
                 f'{after["frequency_bands"][-1]["accuracy"]:.1%}。这两项代价与少样本收益一起报告。</p>')
-    body.append('<h2>5. 对论文实现的影响</h2><ul><li>已新增实测Ki/Kd数据处理、结构指纹、骨架划分、模型训练和误差统计。'
-                '连续亲和度预测不等于整个中药的结合概率，还需要可靠的成分结构连接和独立外部验证。</li>'
-                '<li>已新增可实际运行的本地语言模型抽取、引用核验和固定200条记录的对照实验。'
-                '词表、同义词与证候标签体系仍是关键限制，需要经核验的映射与独立标注集。</li>'
-                '<li>KAN/PPO上一轮仍未超过贪心基线。本轮没有改变原测试集、奖励或原结果来使结论变好。'
-                '只有在亲和度与新证据连接可靠后，才适合另行冻结训练和测试方案检验新奖励。</li>'
-                '<li>保留抽取失败、样本不足的终点、修复前计算和负面结果。未用构造病例补充真实研究的分母。</li></ul>')
-    body.append('<h2>6. 来源与复现</h2><p><a href="https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services">ChEMBL官方接口</a> · '
+    body.append('<h2>5. 来源与复现</h2><p><a href="https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services">ChEMBL官方接口</a> · '
                 '<a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen模型及许可证</a> · '
                 '<a href="https://doi.org/10.1038/s41597-025-04772-9">TCMEval数据论文</a> · '
                 '<a href="https://github.com/Borororo/ZY-BERT">TCM-SD作者仓库</a></p>'

@@ -175,14 +175,7 @@ def main():
                       for kind, strata in loco['groupings'].items() for name, r in strata.items()]))
     body.append('<p>各折训练集互相重叠，区间仅为描述性组重采样；部分终点仅覆盖部分记录，不能外推到被跳过的大来源组。'
                 '文献与骨架联合隔离的PPARG-Ki覆盖253条记录，可与本轮同折均值基线比较；它与第三轮32个骨架留出化合物的测试人群不同，不能直接相减归因。</p>')
-    body.append('<h2>4. 软件改进与论文差距</h2><p>研究界面增加抽取评价、规划对照、外部辨证与亲和度表、原文抽取核对、约束规划试算。'
-                '原文核对固定使用原文子串约束，显示逐字引用、存在性、偏移、重复位置、冲突提示和词表映射；实验选模结果单独呈现。'
-                '规划显示各方法实际候选并保留约束。已发布9组训练的选中与预训练快照及校验值，语言模型权重需本地按固定版本安装。'
-                '这些研究工具不自动写回患者诊断，也不把测试结果作为临床部署批准。</p>'
-                '<ul><li>已补：结构化真实模型推理、独立专家短语测试、显式停止与完整约束状态、精确动作监督、PPO前后对照、三种子与MLP消融、强搜索及精确上限、外部辨证测试、文献隔离亲和度审计。</li>'
-                '<li>仍缺：原论文108,746条门诊记录与50例糖尿病配对专家数据、经过核验的体质效应标签、药材成分到结构和实测亲和度的可靠连接、完整临床禁忌及临床效用评价。</li>'
-                '<li>实验是公开证据实现的进一步验证，尚不能声称复现论文86%准确率、0.83 F1或0.67 TCS。软件功能完成度与临床效果证明应分别描述。</li></ul>')
-    body.append('<h2>5. 来源与复现</h2><p><a href="https://github.com/zhuyan166/TCMEval/tree/12473b50ce94ad2fd22b1e984b826b0a618c4407/evaluation/TCMEval-SDT">TCMEval固定作者版本</a> · '
+    body.append('<h2>4. 来源与复现</h2><p><a href="https://github.com/zhuyan166/TCMEval/tree/12473b50ce94ad2fd22b1e984b826b0a618c4407/evaluation/TCMEval-SDT">TCMEval固定作者版本</a> · '
                 '<a href="https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct">Qwen模型</a> · <a href="https://github.com/noamgat/lm-format-enforcer">LM Format Enforcer</a> · '
                 '<a href="https://github.com/Borororo/ZY-BERT">TCM-SD</a> · <a href="https://www.ebi.ac.uk/chembl/">ChEMBL</a></p>'
                 '<p>各protocol文件固定设计；selection与training文件记录测试前选择；planning_results保存逐请求候选；extraction结果保存逐病例哈希及混淆计数，'

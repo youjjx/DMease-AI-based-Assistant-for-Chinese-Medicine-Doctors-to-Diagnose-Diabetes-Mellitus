@@ -1,14 +1,8 @@
 # Data Layout
 
-第五轮新增发布范围的公开证据快照 `experiments/v5/planning_features.json`，以及经过身份过滤的 `molecular_bundle.json`。前者是实际模型输入和界面所需的关系子集；后者包含1,128条药材成分连接、816个PubChem结构、2条匹配实测及84条域内预测。它们不是完整原始数据库。可直接运行发布版本，重新采集仍按下述原始数据布局进行。
+软件发布包提供公开证据快照 `experiments/v5/planning_features.json`，以及经过身份过滤的 `molecular_bundle.json`。前者是实际模型输入和界面所需的关系子集；后者包含1,128条药材成分连接、816个PubChem结构、2条匹配实测及84条域内预测。它们不是完整原始数据库。可直接运行发布版本，重新采集仍按下述原始数据布局进行。
 
-本轮新增结构来自PubChem实际CID查询；实测亲和度复用已核验的ChEMBL37快照。每条边保留来源标识，存在多个候选CID、分子量或元素式冲突的路径不进入推荐。原始数据库立体结构没有全部独立取得，预测适用域和误差带也不构成临床验证。详见 `experiments/v5/DATA_LICENSE.txt`、`identity_audit.json`、`affinity_evaluation.json` 和 `source_availability.json`。
-
-The original paper describes three data sources:
-
-- Classical TCM literature: 30 foundational books after OCR correction.
-- Guidelines: 5 national TCM guidelines for diabetes, hypertension, and chronic kidney disease.
-- De-identified EMR: 108,746 outpatient TCM records.
+分子结构按CID从PubChem取得；实测亲和度复用已核验的ChEMBL37快照。每条边保留来源标识，存在多个候选CID、分子量或元素式冲突的路径不进入推荐。原始数据库立体结构没有全部独立取得，预测适用域和误差带也不构成临床验证。详见 `experiments/v5/DATA_LICENSE.txt`、`identity_audit.json`、`affinity_evaluation.json` 和 `source_availability.json`。
 
 Keep licensed or private data out of Git and use the following layout for local research datasets:
 
@@ -54,9 +48,9 @@ It is not clinical evidence and must not be used for real medical decisions.
 
 STRING 的综合关联分数不是结合亲和度，功能关联也不一定是物理相互作用。TCMSP 的关联包含预测信息，原始 validated、SVM_score、RF_score 保存在关系来源中；缺失值不会伪造为已验证。精确名称未匹配的药材列在报告中，不擅自合并生地黄/地黄等可能存在炮制差异的名称。
 
-正式分析现在使用 `build_evidence_bundle.py` 取得的SymMap关系与STRING关联。语义指纹排除下载时间，关系与显著性字段保持可追溯。TCMSP用于独立路径核查；生产推荐尚未接入实测亲和度预测，完整实体对齐与原论文同病例评价仍未完成。第三轮独立亲和度实验见下文。本次导入不包含原论文的108,746条门诊记录或50例专家标注，也不构成论文实验复现。
+正式分析使用 SymMap 和 STRING 的公开关联。分子推荐通过 TCMSP 成分标识连接 PubChem 结构和 ChEMBL 亲和度证据。每条记录保留来源，实测与预测分别标注。
 
-## 第二轮公开病例与通路研究
+## 公开病例与通路数据来源
 
 新研究独立使用以下来源，未混入生产图谱，病例原文与训练文本模型不随Git分发：
 
@@ -70,9 +64,9 @@ STRING 的综合关联分数不是结合亲和度，功能关联也不一定是�
 
 TCM-SD只把主诉、病情描述、检查文本作为输入；标识、疾病名称和证候字段不作为特征。重复文本与源user_id重叠计数保留在报告中，后者含义未核实，尚不能保证患者级独立划分。
 
-公开病例的辨证参考标签不是中药疗效或亲和度标签，也不能补出原论文的特定糖尿病病例。生产入口的证候模块仍使用公开图谱，研究分类器不自动替换临床工作流。
+公开病例的辨证参考标签不是中药疗效或亲和度标签，仅用于辨证标签核对。生产入口的证候模块仍使用公开图谱，研究分类器不自动替换临床工作流。
 
-## 第三轮实测亲和度与本地模型
+## 实测亲和度与本地语言模型
 
 `scripts/affinity_benchmark.py`从[ChEMBL官方REST接口](https://chembl.gitbook.io/chembl-interface-documentation/web-services/chembl-data-web-services)取得实测记录。本次接口状态为ChEMBL 37，2026-05-01发布。查询范围是人源PPARG（CHEMBL235/P37231）、AKT1（CHEMBL4282/P31749）、INSR（CHEMBL1981/P06213）的Ki与Kd精确nM值，非完整ChEMBL库。原始响应保存在`data/raw/public/chembl_v3`；全部请求参数、校验值、排除计数见`experiments/v3/affinity_sources.json`。
 
@@ -82,7 +76,7 @@ TCM-SD只把主诉、病情描述、检查文本作为输入；标识、疾病�
 
 TCMEval症状参考使用其专家Clinical Information，不使用专家证候或推理文本作为模型输入；该字段经词典投影后的24症状集合是有限参考，并不是重新人工标注的完整症状真值。失败记录、长度上限和证据引用失败计数一并报告。公开的样本哈希和混淆计数仅用于复算，不含病例原文。
 
-## 第四轮的分区、约束与来源隔离
+## 数据分区与来源记录
 
 症状抽取主要指标改为直接对照作者独立专家短语，不再以24词表投影作为主要医学参考。50条验证记录用于选择输出方案，50条测试记录统一评价全部候选；专家答案不进入生成提示词。作者训练/验证/测试输入的规范化文本精确重叠为0，但无法排除改写重叠或大模型预训练暴露。人工存在性标注不足，未报告伪造的存在性准确率。
 

@@ -479,7 +479,7 @@ def experimental_evaluation(service):
     folder = ROOT / "experiments/results"
     path = folder / "summary.json"
     if not path.exists():
-        st.info("此版本尚未附带扩展实验报告。")
+        st.info("未找到评估报告文件。")
         return
     report = json.loads(path.read_text(encoding="utf8"))
     st.caption("固定公开图谱上的工程实验：464个训练查询、49个验证查询、62个测试查询；三个随机种子。查询不是病例。")
@@ -811,7 +811,7 @@ def settings(service, auth, owner):
 ### 部署维护
 账号密码以随机盐和PBKDF2摘要保存。部署者应备份运行数据目录，并在共享网络部署时配置HTTPS与访问控制。
 ### 模型运行
-公开关联KAN/PPO训练入口为scripts/train_evidence_policy.py，分子证据模型入口为scripts/planning_v5.py。辅助分析与研究页共享对应的序贯环境。分子模式逐步更新成分亲和度索引、缺失掩码、已选药材与约束；模型缺失或版本不符会报错。体质与病史仅记录，尚未完成经验证的个体化学习。""")
+公开关联KAN/PPO训练入口为scripts/train_evidence_policy.py，分子证据模型入口为scripts/planning_v5.py。辅助分析与研究页共享对应的序贯环境。分子模式逐步更新成分亲和度索引、缺失掩码、已选药材与约束；模型缺失或版本不符会报错。体质与病史作为患者资料保存，供查阅和核对。""")
 
 
 auth = load_auth(str(DATA))

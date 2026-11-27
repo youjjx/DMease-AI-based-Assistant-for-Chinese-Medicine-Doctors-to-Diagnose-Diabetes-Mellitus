@@ -36,7 +36,7 @@ def main():
     gap_reduction = 1 - (greedy-stable)/(greedy-legacy)
     body = ['<header><p>DMease · 第二轮可复现研究</p><h1>KAN/PPO诊断、优化与外部辨证评价</h1><p>固定新查询留出 · 真实公开标注数据 · 全部结果保留</p></header>']
     body.append('<aside>本报告区分三种证据：数据库查询优化、公开病例回顾性辨证、通路富集。它们不能互换，也不等于临床疗效验证。'
-                '原论文的50例糖尿病配对病例与亲和度模型仍未取得。</aside>')
+                '</aside>')
     body.append('<h2>1. 得到了什么改进</h2>'
                 f'<p>在全新192个测试查询上，旧策略平均参考目标为{legacy:.6f}，稳定训练方案为{stable:.6f}，与贪心的差距缩小{gap_reduction:.1%}。'
                 f'但贪心仍为{greedy:.6f}，当前结果不支持神经策略优于它。稳定RBF方案的三个种子均由验证集选择了PPO前的模型，'
@@ -107,15 +107,7 @@ def main():
         t=supervised["tcmeval_transfer"]
         body.append(f'<p>将冻结文本分类器直接迁移到TCMEval-SDT的200条记录：首候选命中{t["top1_any_gold_hit"]:.2%}、前三命中{t["top3_any_gold_hit"]:.2%}。'
                     '这属于探索性跨数据集检验，标签体系不一致，且此前已看过图谱基线结果；不作为新的未接触测试集。</p>')
-    body.append('<h2>8. 论文对应状态与下一步</h2>'+table(["论文内容","本轮进展","尚缺的证据"],[
-        ["KAN/PPO与消融","新增样条、稳定PPO、训练示范对照及全新查询留出","未证明网络优于同信息贪心；不能替代50例病例消融"],
-        ["处方复杂度","统一局部集合搜索，190/192查询达到给定目标最优","无剂量、药效与临床处方适用性验证"],
-        ["TCS/Jaccard","两种靶点范围的真实计算与逐查询结果","缺少经测量数据校准的亲和度模型"],
-        ["PPI与通路富集","已执行官方富集并对照背景","当前数据不支持论文PPI消融显著性结论"],
-        ["证候准确率/F1/Kappa","外部200条审计及TCM-SD官方分区监督对照","不是原论文86%/0.83的同队列复现"],
-        ["LLM抽取和语义归一化","已有规则抽取与真实病例错误审计","尚未训练或验证论文的LLM抽取模块"],
-        ["体质与禁忌","明确输入约束持续保留","缺少个体化疗效和完整临床规则标注"]]))
-    body.append('<h2>9. 复现与来源</h2><pre>python scripts/research_v2.py --prepare\npython scripts/reproduce_policy_v2.py --legacy --seed 42\npython scripts/reproduce_policy_v2.py --legacy --seed 43\npython scripts/reproduce_policy_v2.py --legacy --seed 44\npython scripts/reproduce_policy_v2.py --seed 42\npython scripts/reproduce_policy_v2.py --seed 43\npython scripts/reproduce_policy_v2.py --seed 44\npython scripts/research_v2.py --aggregate\npython scripts/pathway_audit.py\npython scripts/external_syndrome_audit.py\npython scripts/tcm_sd_benchmark.py\npython scripts/verify_v2.py\npython scripts/report_v2.py</pre>'
+    body.append('<h2>8. 复现与来源</h2><pre>python scripts/research_v2.py --prepare\npython scripts/reproduce_policy_v2.py --legacy --seed 42\npython scripts/reproduce_policy_v2.py --legacy --seed 43\npython scripts/reproduce_policy_v2.py --legacy --seed 44\npython scripts/reproduce_policy_v2.py --seed 42\npython scripts/reproduce_policy_v2.py --seed 43\npython scripts/reproduce_policy_v2.py --seed 44\npython scripts/research_v2.py --aggregate\npython scripts/pathway_audit.py\npython scripts/external_syndrome_audit.py\npython scripts/tcm_sd_benchmark.py\npython scripts/verify_v2.py\npython scripts/report_v2.py</pre>'
                 '<p>须先完成项目公开证据初始化。旧版对照权重由第一轮脚本生成。新模型选择与结果分别保存，原生产策略保持原版本；未根据新测试挑选生产种子。'
                 '查询测试已被本轮分析，今后改动需新评估方案。不同计算环境或上游数据版本可能产生差异。</p><ul>'
                 '<li><a href="https://arxiv.org/abs/2404.19756">KAN原始方法</a>；<a href="https://spinningup.openai.com/en/latest/algorithms/ppo.html">PPO与KL提前停止参考</a></li>'
