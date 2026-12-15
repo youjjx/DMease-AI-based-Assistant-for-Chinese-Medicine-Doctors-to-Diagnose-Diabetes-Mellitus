@@ -97,7 +97,7 @@ class PublicEvidenceService:
             if herb in patient.forbidden_herbs:
                 reasons.append("本次明确禁用")
             if any(name.strip() and name.strip() in herb for name in patient.allergies):
-                reasons.append("命中填写的过敏名称")
+                reasons.append("与“已知过敏”中的药名一致")
             if patient.pregnant:
                 reasons.append("当前证据未提供妊娠适用性，本次停止候选生成")
             if reasons:
@@ -121,9 +121,9 @@ class PublicEvidenceService:
         gaps = [x for x in observed if not self.evidence.direct[self.evidence.snames[x]].any()
                 and not self.evidence.symptom_target[self.evidence.snames[x]].any()]
         notes = ["结果是公开数据库证据检索和排序，不构成处方或独立诊断。",
-                 "数据库推断关系、证据覆盖及策略概率均不代表治疗效果。",
-                 "体质、年龄、合并情况和当前用药已保存，但尚无经验证的个体化适用性及完整药物相互作用模型；须由专业人员复核。",
-                 "当前自动处理填写的过敏名称、明确禁用、配伍排除及妊娠停止规则；未命中不等于安全。"]
+                 "数据库关联、证据覆盖率和模型给出的选择概率均不能说明治疗效果。",
+                 "体质、年龄、合并情况和当前用药供复核时查阅。个体适用性和药物相互作用须由专业人员判断。",
+                 "系统只核对已录入的过敏药名、禁用中药、配伍排除和妊娠状态。未提示排除不代表用药安全。"]
         return AnalysisResult(patient, parsed, syndromes, recommendations, excluded, notes, metadata={
             "analysis_id": uuid4().hex, "graph_version": self.graph.metadata["version"],
             "ranking_mode": trace["mode"], "top_herbs": top_herbs, "selected_symptoms": list(selected_symptoms or []),

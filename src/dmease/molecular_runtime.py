@@ -139,5 +139,5 @@ def analyze(service,patient,selected_symptoms,top_herbs,root,strategy):
     result.excluded_herbs=hard
     result.metadata.update(ranking_mode=strategy,requested_strategy=strategy,trace=molecular,molecular_evidence=molecular,
                            model=molecular['model'],source_urls=sorted(set(result.metadata['source_urls'])|{r['pubchem_url'] for r in molecular['traces']}))
-    result.safety_notes.append('分子索引区分实测、预测和缺失值；Ki与Kd分开计算，未把结合强度解释为治疗方向。')
+    result.safety_notes.append('Ki 和 Kd 分别计算，并标注实测、预测或缺失。不能仅凭结合强度判断治疗作用。')
     return result

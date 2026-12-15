@@ -27,9 +27,9 @@ class LexiconItem:
 class SymptomParser:
     """Dictionary-based Chinese symptom normalizer with negation handling.
 
-    The interface is deliberately model-agnostic: a future LLM extractor can
-    return the same ``ParsedSymptom`` structure without changing downstream
-    diagnosis or recommendation code.
+    Match longer aliases first so 夜尿频多 does not also count as 尿频.
+    Each ParsedSymptom retains the matched phrase and nearby text for
+    review alongside the normalized name and polarity.
     """
 
     def __init__(self, symptoms: list[dict]):
@@ -41,8 +41,8 @@ class SymptomParser:
     @staticmethod
     def _negated(text: str, start: int, end: int | None = None) -> bool:
         prefix = re.split(r"[，,。；;！？!?]|但是|但|然而|不过|却", text[:start])[-1]
-        # These phrases negate a cause/quantifier, or negate the negation itself.
-        # They are not an absence assertion about the following symptom.
+        # “并非没有” and “未否认” do not rule out the symptom.
+        # In “无明显诱因”, 无 refers to the trigger, not the symptom.
         prefix = re.sub(r"(?:并非|并不是|不是)没有|不能否认|未否认|并非无|不无", "", prefix)
         prefix = re.sub(r"无(?:明显|特殊)?诱因|无论(?:何时|何地)?|无力", "", prefix)
         if end is not None:
@@ -67,7 +67,7 @@ class SymptomParser:
             for alias in item.aliases:
                 for hit in re.finditer(re.escape(alias), text):
                     spans.append((hit.start(), hit.end(), alias, item.canonical))
-        # Prefer a complete specific term (e.g. 夜尿频多) over its contained 尿频.
+        # Discard only spans contained in a longer match.
         accepted = []
         for start, end, alias, canonical in sorted(spans, key=lambda x: (-(x[1] - x[0]), x[0], x[2] != x[3], x[3])):
             if any(a <= start and end <= b for a, b in accepted):

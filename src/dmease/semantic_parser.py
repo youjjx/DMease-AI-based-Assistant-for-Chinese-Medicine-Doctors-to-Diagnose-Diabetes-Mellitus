@@ -7,7 +7,7 @@ from dmease.schemas import Triple
 
 
 class SemanticParser:
-    """Offline surface-to-concept parser with an LLM-compatible interface."""
+    """Normalize symptom aliases and parse extracted triples."""
 
     def __init__(self, synonym_map: dict[str, str] | None = None):
         self.synonym_map = synonym_map or {
@@ -36,11 +36,11 @@ class SemanticParser:
         return self.synonym_map.get(text, text)
 
     def extract_triples_from_llm_json(self, raw_text: str) -> list[Triple]:
-        """Parse JSON triplets emitted by an LLM prompt.
+        """Read one triple or an array of triples from JSON.
 
-        The paper uses a Chinese-centric LLM to enforce JSON-formatted triples.
-        This method accepts either a single JSON object or a JSON array, so the
-        extraction backend can be swapped without changing the downstream graph.
+        A single object becomes a one-item list. Array order is preserved.
+        Invalid JSON raises JSONDecodeError. Field validation belongs to
+        Triple.from_dict.
         """
 
         payload = json.loads(raw_text)
@@ -68,4 +68,3 @@ R10 Gene-participatesIn-Pathway
 输入文本：
 {text}
 """.strip()
-

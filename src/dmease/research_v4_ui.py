@@ -32,7 +32,7 @@ def show(service, root):
         return json.loads((folder/f'{name}.json').read_text(encoding='utf8'))
     if (folder/'planning_protocol.json').exists() and read('planning_protocol')['evidence_fingerprint'] != service.evidence.fingerprint:
         st.warning('当前证据版本与第四轮报告不同，以下指标仅对应报告的冻结版本。新模型试算需要匹配的证据包。')
-    section = st.selectbox('第四轮研究项目', ['抽取验证', '规划对照', '外部辨证与亲和度', '原文抽取核对', '约束规划试算'])
+    section = st.selectbox('抽取与规划项目', ['抽取验证', '规划对照', '外部辨证与亲和度', '原文抽取核对', '约束规划试算'])
     if section == '抽取验证':
         if not (folder/'extraction_test.json').exists():
             st.info('验证与测试结果生成中。'); return

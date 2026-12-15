@@ -7,7 +7,6 @@ import io
 import json
 
 SOFTWARE_NAME = "DMease中医糖尿病智能辅助诊疗系统"
-VERSION = "V1.0"
 
 
 def json_export(payload: dict) -> str:
@@ -38,7 +37,7 @@ def report_html(payload: dict) -> str:
     def table(headers, rows):
         return "<table><thead><tr>" + "".join(f"<th>{esc(h)}</th>" for h in headers) + \
             "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in row) + "</tr>" for row in rows) + "</tbody></table>"
-    sections = [f"<h1>{SOFTWARE_NAME}</h1><p>{VERSION} 辅助分析报告</p>",
+    sections = [f"<h1>{SOFTWARE_NAME}</h1><p>辅助分析报告</p>",
                 f"<p>患者标识：{esc(patient['name'])}　生成时间：{esc(payload['created_at'])}</p>",
                 f"<p>年龄：{esc(patient.get('age') if patient.get('age') is not None else '未填写')}　性别：{esc(patient['sex'])}　体质：{esc(patient.get('constitution') or '未评估')}</p>",
                 f"<h2>主诉与输入</h2><p>{esc(patient['complaint'])}</p>",

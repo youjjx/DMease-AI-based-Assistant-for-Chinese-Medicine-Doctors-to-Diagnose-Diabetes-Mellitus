@@ -14,7 +14,7 @@ from dmease.types import AnalysisResult
 
 
 class PatientDB:
-    """Lightweight PatientDB indexed by patient-ID, as described in the paper."""
+    """Index patient records by patient ID."""
 
     def __init__(self, records: dict[str, PatientRecord]):
         self._records = records

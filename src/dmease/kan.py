@@ -7,8 +7,8 @@ from torch import nn
 class SplineEdgeLayer(nn.Module):
     """A compact KAN-style layer with learnable edge-wise univariate functions.
 
-    The module preserves the paper's KAN interface and can be replaced with
-    another spline implementation without changing policy inputs and outputs.
+    The spline branch clips inputs to the knot range [-1, 1].
+    The linear branch receives the original values.
     """
 
     def __init__(self, in_features: int, out_features: int, grid_size: int = 8):
@@ -95,4 +95,3 @@ class KANPolicy(nn.Module):
         if action_mask is not None:
             logits = logits.masked_fill(~action_mask.bool(), -1e9)
         return torch.distributions.Categorical(logits=logits), value
-

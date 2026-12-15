@@ -8,9 +8,9 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from dmease import DMeaseService
+from dmease import DMeaseService, interface
 from dmease.auth import AuthStore
-from dmease.exports import SOFTWARE_NAME, VERSION, csv_export, json_export, report_html
+from dmease.exports import SOFTWARE_NAME, csv_export, json_export, report_html
 from dmease.types import PatientProfile
 from dmease.public_data import PublicEvidenceStore
 
@@ -31,12 +31,7 @@ ANALYSIS_STRATEGIES = {
 CONSTITUTIONS = ["未评估", "平和质", "气虚质", "阴虚质", "阳虚质", "痰湿质", "湿热质", "血瘀质", "气郁质", "特禀质"]
 
 st.set_page_config(page_title=SOFTWARE_NAME, page_icon="🌿", layout="wide", initial_sidebar_state="expanded")
-st.markdown("""<style>
-.block-container{padding-top:2rem;padding-bottom:2rem;max-width:1250px}
-h1{font-size:1.9rem!important;letter-spacing:.01em}h2{font-size:1.35rem!important}
-[data-testid="stSidebar"]{background:#f4f7f8}
-[data-testid="stMetric"]{background:#f5f8f8;padding:12px;border-radius:6px}
-</style>""", unsafe_allow_html=True)
+st.html(interface.theme())
 
 
 @st.cache_resource
@@ -74,24 +69,20 @@ def authenticate(auth):
             st.session_state["last_activity"] = time.time()
             return account
         clear_session("登录已过期或账号密码已更新，请重新登录。")
-    st.title(SOFTWARE_NAME)
-    st.caption(f"{VERSION}  |  知识图谱 · 症状解析 · 证候判断 · 中药候选解释")
-    left, right = st.columns([1.1, 1])
+    with st.container(key="signin"):
+        left, right = st.columns([1.18, 1], gap=None)
     with left:
-        st.subheader("欢迎使用 DMease")
-        st.write("登录后进入工作台，完成资料录入、辅助分析、记录管理与知识查询。")
-        st.markdown("1. 录入患者资料与中文主诉\n2. 查看证候依据与中药候选\n3. 核对约束、保存和导出结果")
-        st.info("系统使用可追溯的公开数据库关联进行辅助检索。结果须由专业人员核查。")
+        interface.login_panel()
     with right:
         if not auth.initialized():
             st.subheader("首次使用 · 创建账号")
-            st.caption("首次部署请在受控环境下完成初始化；系统不提供默认密码。")
+            st.caption("请在受控环境中设置账号，系统无默认密码。")
             with st.form("setup", clear_on_submit=True):
-                username = st.text_input("账号", max_chars=32)
-                password = st.text_input("密码", type="password", max_chars=128)
+                username = st.text_input("账号", max_chars=32, placeholder="请输入账号")
+                password = st.text_input("密码", type="password", max_chars=128, placeholder="请输入密码")
                 repeat = st.text_input("确认密码", type="password", max_chars=128)
-                st.caption("账号3—32位；密码12—128位，包含英文字母和数字。")
-                submitted = st.form_submit_button("创建账号", type="primary")
+                st.caption("账号 3 至 32 位，密码 12 至 128 位，须含字母和数字。")
+                submitted = st.form_submit_button("创建账号", type="primary", width="stretch")
             if submitted:
                 try:
                     if password != repeat:
@@ -106,10 +97,10 @@ def authenticate(auth):
             if st.session_state.get("login_message"):
                 st.info(st.session_state.pop("login_message"))
             with st.form("login", clear_on_submit=True):
-                username = st.text_input("账号", max_chars=32)
-                password = st.text_input("密码", type="password", max_chars=128)
+                username = st.text_input("账号", max_chars=32, placeholder="请输入账号")
+                password = st.text_input("密码", type="password", max_chars=128, placeholder="请输入密码")
                 submitted = st.form_submit_button("登录", type="primary", width="stretch")
-            st.caption("连续5次验证失败后暂停验证60秒；30分钟无操作后需重新登录。")
+            st.caption("连续输错 5 次请等 60 秒再试。闲置 30 分钟后需重新登录。")
             if submitted:
                 revision = auth.authenticate(username, password)
                 if revision is None:
@@ -119,6 +110,7 @@ def authenticate(auth):
                     st.session_state.update(account=username.strip(), credential_revision=revision,
                                             last_activity=time.time(), navigation="首页")
                     st.rerun()
+    st.caption("本系统供专业人员辅助分析使用。候选中药须经专业复核，不能直接用作处方。")
     st.stop()
 
 
@@ -142,28 +134,26 @@ def start_new():
 
 
 def home(service, owner):
-    st.subheader("工作台")
-    st.write("从新建分析开始，或从患者记录继续既往工作。")
     summary = service.graph.summary()
-    a,b,c,d = st.columns(4)
-    a.metric("已保存分析", service.database.count(owner))
-    b.metric("标准症状", summary["symptoms"])
-    c.metric("证候类型", summary["syndromes"])
-    d.metric("中药实体", summary["herbs"])
-    st.caption(f"当前排序模式：{service.recommender.mode} · 知识版本：{summary['version']}")
-    a,b,c = st.columns(3)
-    a.button("新建辅助分析", type="primary", on_click=start_new, width="stretch")
-    b.button("查询患者记录", on_click=go, args=("患者记录",), width="stretch")
-    c.button("浏览知识图谱", on_click=go, args=("知识图谱",), width="stretch")
-    st.subheader("最近保存")
-    rows = service.database.list(5, owner=owner)
-    if rows:
-        st.dataframe(record_frame(rows), hide_index=True, width="stretch")
-    else:
-        st.info("尚无保存记录。完成分析后，在“约束与保存”中保存结果。")
-    st.subheader("操作流程")
-    st.write("资料录入 → 症状与证候 → 候选与解释 → 约束核对 → 保存或导出 → 历史记录复用")
-    st.caption("患者标识建议采用匿名编号。候选分数和证候支持度用于解释计算过程，不代表临床疗效。")
+    with st.container(key="hero"):
+        st.title("工作台", anchor=False)
+        st.caption("新建分析，或从患者记录调取上次资料。")
+        a, b, c = st.columns(3)
+        a.button("新建辅助分析", type="primary", on_click=start_new, width="stretch")
+        b.button("查询患者记录", on_click=go, args=("患者记录",), width="stretch")
+        c.button("浏览知识图谱", on_click=go, args=("知识图谱",), width="stretch")
+    interface.overview(service.database.count(owner), summary)
+    with st.container(key="history"):
+        st.subheader("最近保存", anchor=False)
+        rows = service.database.list(5, owner=owner)
+        if rows:
+            st.dataframe(record_frame(rows, for_display=True), hide_index=True, width="stretch")
+        else:
+            interface.empty_history()
+    with st.container(key="process"):
+        st.subheader("辅助分析流程", anchor=False)
+        interface.workflow(STEPS)
+    st.caption("请用匿名编号录入资料。候选分数和证候支持度不代表临床疗效。")
 
 
 def input_form(service):
@@ -172,7 +162,7 @@ def input_form(service):
     with st.form(f"patient_form_{rev}"):
         left, right = st.columns(2)
         with left:
-            name = st.text_input("患者标识 *", draft.get("name", ""), max_chars=80, placeholder="例如：样例患者001")
+            name = st.text_input("患者标识 *", draft.get("name", ""), max_chars=80, placeholder="例如 DM-001")
             age = st.number_input("年龄", 1, 120, draft.get("age"), placeholder="未填写")
             sexes = ["未说明", "男", "女"]
             sex = st.selectbox("性别", sexes, index=sexes.index(draft.get("sex", "未说明")))
@@ -186,22 +176,22 @@ def input_form(service):
             medications = st.text_input("当前用药", "、".join(draft.get("medications", [])), max_chars=300)
             notes = st.text_area("补充说明", draft.get("notes", ""), height=105, max_chars=2000)
         complaint = st.text_area("主诉与症状描述 *", draft.get("complaint", ""), height=100, max_chars=4000)
-        selected = st.multiselect("补充勾选症状", service.graph.symptom_names, default=[x for x in st.session_state.get("draft_symptoms", []) if x in service.graph.symptom_names])
-        forbidden = st.multiselect("本次明确禁用中药", service.graph.herb_names, default=[x for x in draft.get("forbidden_herbs", []) if x in service.graph.herb_names])
+        selected = st.multiselect("补充勾选症状", service.graph.symptom_names, placeholder="可输入症状名称查找", default=[x for x in st.session_state.get("draft_symptoms", []) if x in service.graph.symptom_names])
+        forbidden = st.multiselect("本次明确禁用中药", service.graph.herb_names, placeholder="按药名查找，可多选", default=[x for x in draft.get("forbidden_herbs", []) if x in service.graph.herb_names])
         pair_text = st.text_area("本次配伍排除", "\n".join("、".join(x) for x in draft.get("forbidden_pairs", [])),
-                                placeholder="每行填写两味当前范围内的中药，用顿号或逗号分隔；填写后不会同时入选。", height=80)
-        st.caption("默认按公开证据增益筛选候选。可直接开始分析，也可展开高级设置调整策略。")
+                                placeholder="每行填写两味不能同时入选的中药，用顿号或逗号分隔。", height=80)
+        st.caption("默认按证据增益排序。要更换策略或调整候选数量，请展开“高级设置”。")
         with st.expander("高级设置"):
             strategy_ids = list(ANALYSIS_STRATEGIES.values())
             prior = st.session_state.get("draft_strategy")
             strategy = st.selectbox("选择策略", list(ANALYSIS_STRATEGIES),
                                     index=strategy_ids.index(prior) if prior in strategy_ids else 0)
             if strategy.startswith("分子"):
-                st.caption("连接药材、成分、分子结构和Ki/Kd证据。分子KAN/PPO使用完成训练的模型；贪心核对会另算候选集后按同一目标择优，结果中注明实际采用者。")
+                st.caption("分子策略会考虑成分与靶点的亲和度（Ki/Kd）。启用贪心核对后，系统按同一指标比较两组候选，并标明采用的策略。")
             top_k = st.slider("候选中药数量上限", 1, 12, int(st.session_state.get("draft_top_k", 8)))
         submitted = st.form_submit_button("开始辅助分析", type="primary", width="stretch")
         saved_draft = st.form_submit_button("保存输入草稿")
-    st.caption("切换页面前可保存输入草稿；草稿保留在当前会话，刷新或退出后清除。修改后须重新分析，历史记录复用后保存为新记录。")
+    st.caption("切换页面前可先保存草稿。刷新或退出后草稿会清除。修改资料后请重新分析。")
     if submitted or saved_draft:
         split = lambda value: [x.strip() for x in value.replace("，", ",").replace("、", ",").split(",") if x.strip()]
         draft = dict(name=name.strip(), age=age, sex=sex, constitution=constitution,
@@ -210,11 +200,11 @@ def input_form(service):
                      forbidden_pairs=[split(line) for line in pair_text.splitlines() if line.strip()],
                      notes=notes.strip(), complaint=complaint.strip())
         st.session_state.update(draft=draft, draft_symptoms=selected, draft_top_k=top_k, draft_strategy=ANALYSIS_STRATEGIES[strategy])
-        # A submitted edit invalidates every previous result, including when validation fails.
+        # Clear stale results before validation so a rejected edit cannot be saved.
         st.session_state.pop("analysis_result", None)
         st.session_state.pop("saved_id", None)
         if saved_draft:
-            st.success("输入草稿已保留在当前会话，重新分析后可保存结果。")
+            st.success("草稿已保存，刷新或退出后清除。")
             return
         if not name.strip():
             st.error("请填写患者标识。")
@@ -247,15 +237,15 @@ def analysis(service, owner):
     st.subheader("辅助分析")
     if "pending_step" in st.session_state:
         st.session_state["analysis_step"] = st.session_state.pop("pending_step")
-    step = st.radio("分析步骤", STEPS, key="analysis_step", horizontal=True)
+    step = st.radio("分析步骤", STEPS, key="analysis_step", horizontal=True, label_visibility="collapsed")
     if st.session_state.get("parent_record_id"):
-        st.caption(f"正在复用记录 #{st.session_state['parent_record_id']}，本次保存将建立新版本。")
+        st.caption(f"资料来自记录 #{st.session_state['parent_record_id']}。保存后将新增一条记录，原记录保留。")
     if step == STEPS[0]:
         input_form(service)
         return
     result = st.session_state.get("analysis_result")
     if not result:
-        st.info("请先在“资料录入”中完成一次有效分析。")
+        st.info("请先在“资料录入”中填写主诉，点击“开始辅助分析”。")
         st.button("返回资料录入", on_click=go, args=("辅助分析", STEPS[0]))
         return
     st.caption(f"患者：{result.patient.name} · 分析时间：{result.created_at}")
@@ -265,15 +255,15 @@ def analysis(service, owner):
         st.write("已识别症状：" + ("、".join(positive) or "无"))
         if negative:
             st.write("否定症状：" + "、".join(negative))
-        st.write("有证据支持的候选：" + ("、".join(x.name for x in result.recommendations) or "无"))
+        st.write("候选中药：" + ("、".join(x.name for x in result.recommendations) or "无"))
         if result.excluded_herbs:
             st.write("已排除：" + "；".join(f"{name}（{'、'.join(reasons)}）" for name, reasons in result.excluded_herbs.items()))
         columns = st.columns(max(1, len(result.syndromes)))
         for col, syndrome in zip(columns, result.syndromes):
             col.metric(syndrome.name, f"{syndrome.confidence:.1%}")
         if not result.syndromes:
-            st.info("当前阳性症状没有已取得的证候关联，仍可查看药材检索结果与证据缺口。")
-        st.caption("展示前3个证候；支持度按全部候选归一化，三项之和可能小于100%，不代表临床诊断概率。")
+            st.info("未查到与这些阳性症状相关的证候。可继续查看药材检索结果及缺少的关联信息。")
+        st.caption("这里只列出前 3 项。支持度按全部候选证候计算，前三项合计可能低于 100%。支持度不代表诊断概率。")
         st.dataframe([{"标准症状": x.canonical, "状态": "阳性" if x.present else "否定", "原文证据": x.evidence}
                       for x in result.parsed_symptoms], hide_index=True, width="stretch")
         for syndrome in result.syndromes:
@@ -283,13 +273,13 @@ def analysis(service, owner):
         st.button("下一步：候选与解释", on_click=go, args=("辅助分析", STEPS[2]), type="primary")
     elif step == STEPS[2]:
         if not result.recommendations:
-            st.info("在当前约束下没有可展示的候选中药。请前往“约束与保存”查看排除原因。")
+            st.info("没有符合条件的候选中药。请在“约束与保存”中查看排除原因。")
         else:
-            st.dataframe([{"步骤": x.rank, "中药": x.name, "新增证据增益": round(x.score, 4)}
+            st.dataframe([{"步骤": x.rank, "中药": x.name, "证据增益": round(x.score, 4)}
                           for x in result.recommendations], hide_index=True, width="stretch")
             chosen = st.selectbox("选择候选查看解释", [x.name for x in result.recommendations])
             herb = next(x for x in result.recommendations if x.name == chosen)
-            st.caption("排序依据本次选择的证据目标；分子模式另计成分亲和度索引。候选顺序不能解释为处方或疗效优劣。")
+            st.caption("候选按所选策略排序，分子模式还计算成分亲和度。排序不代表疗效，也不能直接用作处方。")
             for path in herb.evidence_paths:
                 st.write("• " + path)
             for warning in herb.warnings:
@@ -313,7 +303,7 @@ def analysis(service, owner):
         with st.expander("查看模型与逐步评分"):
             st.write("运行策略：" + result.metadata["ranking_mode"])
             st.write("逐步选择过程")
-            st.dataframe([{"步骤": x["step"], "中药": x["herb"], "新增证据增益": x["marginal_evidence_gain"],
+            st.dataframe([{"步骤": x["step"], "中药": x["herb"], "证据增益": x["marginal_evidence_gain"],
                            "策略概率": x.get("policy_probability"), "未覆盖证据量": sum(x["residual_evidence"].values())}
                           for x in trace.get("steps", [])], hide_index=True, width="stretch")
             st.caption("停止原因：" + trace.get("stop_reason", "未记录"))
@@ -331,7 +321,7 @@ def analysis(service, owner):
             st.dataframe([{"排除中药": herb, "触发原因": "；".join(reasons)} for herb, reasons in result.excluded_herbs.items()],
                          hide_index=True, width="stretch")
         else:
-            st.info("当前输入未命中已配置的排除规则；这不等于完成临床安全评估。")
+            st.info("未触发已设置的排除规则，仍须由专业人员评估用药安全。")
         st.caption("输入过敏项：" + ("、".join(result.patient.allergies) or "未填写") + "；当前用药：" + ("、".join(result.patient.medications) or "未填写"))
         for note in result.safety_notes:
             st.write(note)
@@ -340,7 +330,7 @@ def analysis(service, owner):
             st.session_state["saved_id"] = service.database.save(result, owner, st.session_state.get("parent_record_id"))
             st.rerun()
         if st.session_state.get("saved_id"):
-            st.success(f"已保存为记录 #{st.session_state['saved_id']}；重复点击不会生成重复记录。")
+            st.success(f"已保存为记录 #{st.session_state['saved_id']}。再次点击不会重复保存。")
             record_id = st.session_state["saved_id"]
             st.button("查看本次记录", on_click=open_record, args=(record_id,))
             parent_id = st.session_state.get("parent_record_id")
@@ -386,7 +376,9 @@ def compare_records(previous, current):
         st.write("移出候选：" + ("、".join(n for n in old if n not in new) or "无"))
 
 
-def record_frame(rows):
+def record_frame(rows, *, for_display=False):
+    if for_display:
+        rows = [{**r, "parent_record_id": str(r.get("parent_record_id") or "—")} for r in rows]
     return pd.DataFrame(rows).rename(columns={"id":"记录号", "patient_name":"患者标识", "created_at":"分析时间", "complaint":"主诉",
                                               "primary_syndrome":"首选证候", "parent_record_id":"来源记录"})
 
@@ -418,9 +410,9 @@ def records(service, owner):
             st.warning("该记录已删除或无法访问。")
     st.caption(f"当前账号共 {service.database.count(owner)} 条记录；本次显示 {len(rows)} 条，最多显示最近500条。")
     if not rows:
-        st.info("没有匹配记录。可调整筛选条件，或前往辅助分析创建记录。")
+        st.info("没有匹配记录。请更改筛选条件，或在“辅助分析”中新增记录。")
         return
-    st.dataframe(record_frame(rows), hide_index=True, width="stretch")
+    st.dataframe(record_frame(rows, for_display=True), hide_index=True, width="stretch")
     st.download_button("导出当前列表 CSV", csv_export(record_frame(rows).to_dict("records")), "dmease_records.csv", "text/csv")
     labels = {r["id"]: f"记录 #{r['id']} · {r['patient_name']} · {r['created_at']}" for r in rows}
     if st.session_state.get("selected_record") not in labels:
@@ -461,7 +453,7 @@ def graph_page(service):
     if view == "公开数据检索":
         public_evidence_page()
         return
-    st.caption(f"知识版本：{graph.summary()['version']} · {graph.summary()['relations']}条取得的关系 · 公开数据库证据")
+    st.caption(f"知识版本：{graph.summary()['version']} · {graph.summary()['relations']}条关联")
     if view in ("证候关联", "知识子图"):
         name = st.selectbox("选择证候", graph.syndrome_names)
         syndrome = graph.syndrome(name)
@@ -471,28 +463,25 @@ def graph_page(service):
             a,b = st.columns(2)
             a.dataframe([{"症状": n, "公开关联": "已收录"} for n in syndrome["symptoms"]], hide_index=True, width="stretch")
             b.dataframe([{"共享症状关联的中药": h["herb"]["name"], "共享症状数": h["weight"]} for h in herbs], hide_index=True, width="stretch")
-            st.caption("右侧为经共同症状连接的药材，不表示已验证的证候治疗关系。")
+            st.caption("右侧药材与该证候有共同关联的症状，仅供查阅，不能据此判断疗效。")
         else:
-            quote = lambda x: json.dumps(x, ensure_ascii=False)
-            edges = [f'{quote(s)} -> {quote(name)} [label="支持"];' for s in syndrome["symptoms"]]
-            edges += [f'{quote(name)} -> {quote(h["herb"]["name"])} [label="共享症状路径"];' for h in herbs]
-            st.graphviz_chart('digraph { rankdir=LR; node [shape=box,fontname="Microsoft YaHei"]; edge [fontname="Microsoft YaHei"]; ' + ''.join(edges) + '}', width="stretch", height=430)
+            interface.knowledge_map(name, syndrome["symptoms"], herbs)
     else:
         herb = st.selectbox("选择中药", graph.herb_names)
         info = graph.herb(herb)
-        st.caption("展示已取得且满足筛选条件的公开靶点关联。")
+        st.caption("点击靶点后的链接可查阅原始记录。")
         paths = graph.mechanism_paths(herb)
         if paths:
             for path in paths:
                 st.write(path)
         else:
-            st.info("当前范围未取得满足筛选条件的共同靶点关系。")
+            st.info("未查到符合条件的共同靶点。")
         with st.expander("查看知识库中的约束信息", expanded=True):
-            st.write("公开关联库不包含完整禁忌与相互作用规则。当前自动执行填写的过敏、明确禁用及妊娠停止规则；其他适用性需专业核查。")
+            st.write("系统按录入的过敏、禁用和配伍信息筛选中药，勾选妊娠期后停止生成候选。其他禁忌和药物相互作用须由专业人员核查。")
 
 
 def public_evidence_page():
-    st.caption("查询官方公开数据的实体与蛋白关联，查看版本、来源和导入范围。")
+    st.caption("可按名称或数据库编号查找条目，查看来源和蛋白关联。")
     registry_path = ROOT / "data/public_registry.json"
     store = PublicEvidenceStore(ROOT / "data/processed/public_evidence.sqlite")
     if registry_path.exists():
@@ -511,7 +500,7 @@ def public_evidence_page():
     if not store.available:
         st.info("此部署尚未建立公开数据索引，请按项目说明完成数据初始化。")
         return
-    st.info("实际候选流程使用已构建的SymMap/STRING证据版本；本页另可查询完整已下载目录及TCMSP补充依据。")
+    st.info("辅助分析使用 SymMap 和 STRING 的关联数据。此处还可查询本机已导入的 TCMSP 条目。")
     source = st.selectbox("公开数据来源", ["全部", "SymMap", "STRING", "TCMSP"])
     query = st.text_input("检索名称或原始标识", placeholder="例如：黄芪、AKT1、INSR")
     rows = store.search(query, "" if source == "全部" else source)
@@ -638,7 +627,7 @@ def research_v2_evaluation(service):
                        "宏平均F1": v["macro_f1_148_train_labels"], "Kappa": v["kappa"], "前三命中率": v["top3_hit"]}
                       for method, groups in data["evaluation"].items() for group,v in groups.items()], hide_index=True, width="stretch")
         st.caption(f"测试中{data['test_seen_texts_train_or_dev']}条文本与训练或验证重复，已另外报告去重后的结果。源user_id有跨分区重复，其语义未核实，不能宣称患者级独立测试。")
-        st.warning("监督文本分类器是独立研究对照，并非KAN/PPO或论文的LLM；数据覆盖一般中医疾病，不能作为原论文50例糖尿病研究的复现。当前临床工作流未自动替换模型。")
+        st.warning("此处用监督文本分类器做对照，样本涉及多种疾病。结果不能与论文中 50 例糖尿病病例直接比较，也不用于辅助分析中的候选排序。")
         external = json.loads((folder / "external_syndrome.json").read_text(encoding="utf8"))
         st.write("TCMEval-SDT外部审计：200条记录，原图谱前三候选命中2条；335个金标准证候标签中仅28个能按固定文字规则映射。")
         if data["tcmeval_transfer"]:
@@ -679,7 +668,7 @@ def research_v3_evaluation(service):
     if not all((folder / name).exists() for name in ("affinity.json", "extraction.json", "syndrome_diagnostics.json")):
         st.info("第三轮实验结果尚未全部生成。")
         return
-    section = st.selectbox("第三轮研究项目", ["实测亲和度", "本地模型抽取", "跨数据集诊断", "少样本改进"])
+    section = st.selectbox("亲和度与抽取项目", ["实测亲和度", "本地模型抽取", "跨数据集诊断", "少样本改进"])
     if section == "实测亲和度":
         data = json.loads((folder / "affinity.json").read_text(encoding="utf8"))
         def method_name(configuration):
@@ -752,7 +741,7 @@ def research_v3_evaluation(service):
 
 def research(service):
     st.subheader("研究复现")
-    st.caption("选择公开症状检索组合，使用与辅助分析相同的证据、约束和序贯策略；这里不是临床病例评价。")
+    st.caption("各项研究使用的数据和评价指标不同。请先核对所选项目的数据来源和样本范围。")
     workspace = st.radio("研究工作区", ["序贯推理", "实验评估", "改进与外部评价", "亲和度与模型抽取", "结构化抽取与约束规划", "成分结构与分子推荐"], horizontal=True)
     if workspace == "成分结构与分子推荐":
         from dmease.research_v5_ui import show
@@ -773,7 +762,7 @@ def research(service):
         return
     defaults = [x for x in ["口渴", "乏力", "尿频"] if x in service.graph.symptom_names]
     selected = st.multiselect("选择研究症状", service.graph.symptom_names, default=defaults)
-    forbidden = st.multiselect("研究排除中药", service.graph.herb_names)
+    forbidden = st.multiselect("研究排除中药", service.graph.herb_names, placeholder="按药名查找，可多选")
     strategy = st.selectbox("研究策略", ["默认（依据验证集表现）", "公开证据增益", "KAN/PPO对照"])
     request_key = (tuple(selected), tuple(forbidden), service.evidence.signature, strategy)
     if st.button("运行序贯推理", type="primary"):
@@ -829,7 +818,7 @@ def settings(service, auth, owner):
     st.subheader("系统与账号")
     section = st.radio("设置项目", ["运行状态", "修改密码", "使用说明"], horizontal=True)
     if section == "运行状态":
-        st.write(f"**软件名称**　{SOFTWARE_NAME}　{VERSION}")
+        st.write(f"**软件名称**　{SOFTWARE_NAME}")
         st.write(f"**当前排序模式**　{service.recommender.mode}")
         st.info(service.recommender.load_message)
         st.write(f"**知识版本**　{service.graph.summary()['version']}")
@@ -866,14 +855,14 @@ def settings(service, auth, owner):
                 st.error(str(error))
     else:
         st.markdown("""### 使用范围
-系统提供症状解析、证候判断、中药候选排序、约束解释、知识查询和记录管理。
-正式流程使用从官方入口取得并校验的公开数据库关系。训练数据是公开证据检索任务，不是患者病例。结果不构成处方或剂量建议。
+在“辅助分析”中输入主诉，核对症状、证候依据和候选中药。体质与病史随记录保存，供复核时查阅。
+排序模型使用公开数据库中的关联数据训练。结果供专业人员核查，不构成处方或剂量建议。
 ### 记录与导出
-分析结果在核对后保存；复用旧资料会创建新分析，保留旧记录。JSON保存完整结构，CSV用于表格分析，HTML报告可打印。
+在“约束与保存”中核对排除原因后保存。复用资料再保存会新增一条记录。下载完整记录选 JSON，只需候选表选 CSV，打印报告选 HTML。
 ### 部署维护
-账号密码以随机盐和PBKDF2摘要保存。部署者应备份运行数据目录，并在共享网络部署时配置HTTPS与访问控制。
+请定期备份运行数据目录。通过共享网络访问时，请配置 HTTPS 并限制访问权限。
 ### 模型运行
-公开关联KAN/PPO训练入口为scripts/train_evidence_policy.py，分子证据模型入口为scripts/planning_v5.py。辅助分析与研究页共享对应的序贯环境。分子模式逐步更新成分亲和度索引、缺失掩码、已选药材与约束；模型缺失或版本不符会报错。体质与病史作为患者资料保存，供查阅和核对。""")
+如分子模型加载失败，请在“运行状态”核对模型和分子证据版本，再请管理员检查模型文件。""")
 
 
 auth = load_auth(str(DATA))
@@ -888,16 +877,12 @@ except (ValueError, OSError, RuntimeError, KeyError) as error:
 if "pending_navigation" in st.session_state:
     st.session_state["navigation"] = st.session_state.pop("pending_navigation")
 with st.sidebar:
-    st.title("DMease")
-    st.caption("中医糖尿病智能辅助诊疗系统")
-    st.caption(f"{VERSION} · 当前账号：{owner}")
+    interface.sidebar(owner)
     page = st.radio("功能导航", PAGES, key="navigation")
     st.divider()
-    st.caption("数据：发布范围的公开证据快照" if getattr(service.evidence, "origin_mode", "") == "published_public_feature_snapshot"
-               else "数据：本机构建的SymMap / STRING公开关系")
+    st.caption("数据来源：随软件发布的公开数据" if getattr(service.evidence, "origin_mode", "") == "published_public_feature_snapshot"
+               else "本机数据：SymMap / STRING")
     st.button("退出登录", on_click=clear_session, args=("已退出登录。",), width="stretch")
-st.title(SOFTWARE_NAME)
-st.caption(f"{VERSION}  /  {page}")
 if page == "首页": home(service, owner)
 elif page == "辅助分析": analysis(service, owner)
 elif page == "患者记录": records(service, owner)

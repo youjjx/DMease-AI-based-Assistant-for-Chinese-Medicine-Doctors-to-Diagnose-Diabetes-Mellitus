@@ -1,4 +1,4 @@
-"""Inspectable molecular evidence and connected recommendation workflow."""
+"""查询药材成分及分子结构，显示候选药材的排序依据。"""
 import json
 from pathlib import Path
 
@@ -42,18 +42,18 @@ def display_result(result,key='molecular'):
 
 def show(service,root):
     root=Path(root);folder=root/'experiments/v5';path=folder/'molecular_bundle.json'
-    if not path.exists():st.info('分子证据尚未构建，请按项目说明完成第五轮数据准备。');return
+    if not path.exists():st.info('未找到分子数据文件 molecular_bundle.json，请先生成或导入该文件。');return
     try:chem=MolecularEvidence(path,service.evidence)
     except ValueError as error:st.error(str(error));return
-    st.caption('药材—成分—结构—靶点Ki/Kd—分子证据索引—KAN/PPO；各条边均可追溯。')
+    st.caption('选择药材和成分可查分子结构、靶点亲和度及原始数据来源。')
     view=st.selectbox('分子研究项目',['链路查询','推荐与解释','实验结果'])
     if view=='链路查询':
         a,b,c=st.columns(3);audit=chem.data['audit']
-        a.metric('取得结构的成分',audit['unique_compounds']);b.metric('匹配实测记录',audit['measured_compound_target_endpoint_records']);c.metric('域内预测记录',audit['predicted_compound_target_endpoint_records'])
+        a.metric('有结构记录的成分',audit['unique_compounds']);b.metric('匹配实测记录',audit['measured_compound_target_endpoint_records']);c.metric('域内预测记录',audit['predicted_compound_target_endpoint_records'])
         name=st.selectbox('查询药材',service.graph.herb_names);herb_id=service.evidence.herbs[service.evidence.hnames[name]]['id']
         links=chem.data['herb_compounds'].get(herb_id,[])
-        if not links:st.info('该药材当前没有已核验的完整成分—结构链路，未使用相似药名补齐。');return
-        st.write(f'本药材有 {len(links)} 条取得结构的编号连接。')
+        if not links:st.info('该药材暂无可核对的成分结构记录。');return
+        st.write(f'{name}有 {len(links)} 条成分与分子结构的对应记录。')
         labels={r['cid']:f"{r['compound_name']} · CID {r['cid']}" for r in links}
         cid=st.selectbox('查询成分',list(labels),format_func=labels.get);structure=chem.data['compounds'][str(cid)]
         st.write('完整InChIKey：',structure['InChIKey']);st.code(structure['parent_smiles'],language=None)
@@ -65,7 +65,7 @@ def show(service,root):
         except ImportError:st.caption('安装项目affinity依赖后可显示二维结构图。')
         rows=chem.compound_records.get(cid,[])
         if rows:st.dataframe(rows,hide_index=True,width='stretch')
-        else:st.info('该成分结构已取得，但当前三个靶点的Ki/Kd实测匹配与可用域内预测均缺失。结构存在不等于亲和度已知。')
+        else:st.info('已查到成分结构。所查三个靶点均无匹配的 Ki/Kd 实测值或适用范围内的预测值。')
         link=next(r for r in links if r['cid']==cid)
         st.graphviz_chart('digraph {rankdir=LR;'+f'h[label={json.dumps(name,ensure_ascii=False)}];c[label={json.dumps(link["tcmsp_id"])}];s[label="PubChem CID {cid}"];h->c;c->s;'+
             ''.join(f't{i}[label={json.dumps(r["target"]+" "+r["endpoint"]+" / "+r["kind"])}];s->t{i};' for i,r in enumerate(rows))+'}')
@@ -73,7 +73,7 @@ def show(service,root):
     elif view=='推荐与解释':
         names=st.multiselect('研究症状',service.graph.symptom_names,default=service.graph.symptom_names[:3])
         targets=st.multiselect('研究靶点',list(chem.data['targets']),default=list(chem.data['targets']))
-        forbidden=st.multiselect('排除药材',service.graph.herb_names)
+        forbidden=st.multiselect('排除药材',service.graph.herb_names,placeholder='按药名查找，可多选')
         pair_text=st.text_area('配对排除（每行两味药材，用顿号分隔）')
         budget=st.slider('本次候选上限',1,12,8)
         strategy=st.selectbox('分子策略',['molecular_kan','molecular_greedy','molecular_guarded','molecular_selected','molecular_compact'],

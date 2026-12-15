@@ -13,7 +13,7 @@ from .types import AnalysisResult, PatientProfile
 
 
 class LegacyDMeaseService:
-    """Facade used by Streamlit, tests, and future API integrations."""
+    """Run symptom parsing, diagnosis and candidate ranking for one patient."""
 
     def __init__(
         self,
@@ -62,6 +62,6 @@ class LegacyDMeaseService:
         )
 
 
-# The application entry point uses public evidence only. The legacy class remains
-# explicitly named for regression tests and comparisons of historical records.
+# The app imports DMeaseService. Keep the legacy implementation available
+# for regression tests against older records.
 from .evidence_service import PublicEvidenceService as DMeaseService
